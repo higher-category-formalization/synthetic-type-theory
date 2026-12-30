@@ -1,0 +1,2 @@
+*.sh text eol=lf
+formalization/MRsk/Fixtures/*.rzk text eol=lf
