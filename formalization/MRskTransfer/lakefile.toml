@@ -1,0 +1,15 @@
+name = "MRskTransfer"
+defaultTargets = ["MRskTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "MRsk"
+path = "../MRsk"
+
+[[require]]
+name = "RezkGeometry"
+path = "../RezkGeometry"
+
+[[lean_lib]]
+name = "MRskTransfer"

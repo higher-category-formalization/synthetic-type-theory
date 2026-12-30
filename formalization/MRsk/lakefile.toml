@@ -1,0 +1,14 @@
+name = "MRsk"
+defaultTargets = ["MRsk", "MRskTests"]
+fixedToolchain = true
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../Foundation"
+
+[[lean_lib]]
+name = "MRsk"
+
+[[lean_lib]]
+name = "MRskTests"
+roots = ["Tests.Independent", "Tests.Source"]

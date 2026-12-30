@@ -1,0 +1,5 @@
+#def id-hom
+  ( A : U)
+  ( x : A)
+  : hom A x x
+  := \ t → x

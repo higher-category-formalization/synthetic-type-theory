@@ -1,0 +1,8 @@
+#def hom
+  ( A : U)
+  ( x y : A)
+  : U
+  :=
+    ( t : Δ¹)
+  → A [ t ≡ 0₂ ↦ x , -- the left endpoint is exactly x
+        t ≡ 1₂ ↦ y]   -- the right endpoint is exactly y

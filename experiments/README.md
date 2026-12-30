@@ -4,6 +4,8 @@
 
 These experiments include standalone Lake packages, examples run from a library directory and historical tests. Follow the instructions in each directory. The generators in [Identity](Identity/), [OpenModels](OpenModels/), [Parameters](Parameters/) and [PointComparison](PointComparison/) require historical Git objects unavailable in this snapshot. Their recorded results describe earlier runs.
 
+[MRsk](MRsk/README.md) records the identity excerpt reviews and the move to the [core package](../formalization/MRsk/README.md).
+
 The [typed directed fragment](ModalSTT/README.md) derives naturality
 and transfers equality of polymorphic operations. Its
 [structured examples](ModalSTT/Structured.md) treat spaces with

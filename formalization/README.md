@@ -60,6 +60,30 @@ ordinary judgments. `Tests.Semantics` runs a separate audit allowing
 classical choice. The original audit of `Foundation` keeps its
 choice-free policy.
 
+## Check the mRsk identity excerpt
+
+[MRsk](MRsk/README.md) checks the UTF-8 excerpts of Δ¹, hom and id-hom
+with one external type parameter and no extra postulates. The core
+package depends only on Foundation. Run the following from the repository
+root to build, compare the live files, exercise negative cases, audit
+axioms and proof dependencies, and replay the modules through the kernel.
+
+```sh
+formalization/MRsk/verify.sh
+```
+
+[MRskTransfer](MRskTransfer/README.md) uses the same external revisions as
+RezkGeometry. It interprets the verified section on every generalized
+point and identifies the resulting HCFP vertex with the constant arrow.
+The [independent consumer](../experiments/MRsk/MRskConsumer.lean) checks
+the public statement and postcomposition. With the Reedy dependencies
+available, run these commands from the repository root.
+
+```sh
+formalization/MRskTransfer/verify.sh
+(cd experiments/MRsk && lake --wfail build)
+```
+
 ## Build the diagram and Reedy libraries
 
 Each row is a Lake package. Run `lake build` and `lake env lean Checks.lean` in the directory of the selected package. Lake builds the dependencies automatically. Run the audit separately for each import surface.
@@ -310,13 +334,14 @@ predicate at any stage. External checkouts are shared under the ignored root `.l
 
 ## Package boundaries
 
-Add a package when there is a concrete development that benefits from an independent build or a different set of dependencies. The table includes planned packages for Rzk, MRsk, Transfer and other theories.
+Add a package when there is a concrete development that benefits from an independent build or a different set of dependencies. The table includes planned packages for Rzk, Transfer and other theories.
 
 | Package | Responsibility | Expected dependencies |
 | --- | --- | --- |
 | Foundation | RSTT judgments, structural metatheory, abstract interpretations, and soundness relative to a model | Lean and Std |
 | Rzk | Declarative Rzk calculi, translations, and conservativity results | Foundation |
-| MRsk | Elaboration, checking, and Lean integration | Foundation, plus Rzk for features that use its results |
+| MRsk | Elaboration, certificate replay and RSTT derivations for the identity excerpt | Foundation |
+| MRskTransfer | Interpretation of the checked line and the HCFP fixed-source point | MRsk and RezkGeometry |
 | Diagrams | Shapes, simplicial geometry and split displays | Foundation |
 | Reedy | Closure of display maps and external characterizations | Diagrams, Mathlib, selected modules from lean-formalizations |
 | ReedyModel | Split interpretation, model structure and homotopy pullback comparisons | Reedy and HTT |

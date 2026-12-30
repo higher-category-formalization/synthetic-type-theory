@@ -1,0 +1,11 @@
+name = "MRskConsumer"
+defaultTargets = ["MRskConsumer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "MRskTransfer"
+path = "../../formalization/MRskTransfer"
+
+[[lean_lib]]
+name = "MRskConsumer"
