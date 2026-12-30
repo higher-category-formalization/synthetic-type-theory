@@ -1,0 +1,11 @@
+name = "YonedaTransfer"
+defaultTargets = ["YonedaTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "CovariantTransfer"
+path = "../CovariantTransfer"
+
+[[lean_lib]]
+name = "YonedaTransfer"

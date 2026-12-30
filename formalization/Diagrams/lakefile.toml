@@ -1,0 +1,16 @@
+name = "RSTTDiagrams"
+defaultTargets = ["Simplicial", "Weighted", "Diagrams"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../Foundation"
+
+[[lean_lib]]
+name = "Simplicial"
+
+[[lean_lib]]
+name = "Weighted"
+
+[[lean_lib]]
+name = "Diagrams"
+roots = ["Diagrams", "Diagrams.Geometry"]

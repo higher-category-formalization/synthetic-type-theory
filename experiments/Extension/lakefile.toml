@@ -1,0 +1,9 @@
+name = "ExtensionPilot"
+defaultTargets = ["Trial"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "Trial"

@@ -1,0 +1,15 @@
+name = "SplitPilot"
+defaultTargets = ["Trial"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyModel"
+path = "../../formalization/ReedyModel"
+
+[[require]]
+name = "SemanticsPilot"
+path = "../Semantics"
+
+[[lean_lib]]
+name = "Trial"

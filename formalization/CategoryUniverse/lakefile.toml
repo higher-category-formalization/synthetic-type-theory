@@ -1,0 +1,138 @@
+name = "CategoryUniverse"
+defaultTargets = ["CategoryUniverse"]
+packagesDir = "../../.lake/groth"
+fixedToolchain = true
+
+[[require]]
+name = "CubicalReflection"
+path = "../../formalization/CubicalReflection"
+
+[[require]]
+name = "RSTTDiagrams"
+path = "../../formalization/Diagrams"
+
+[[lean_lib]]
+name = "CategoryUniverse"
+
+# Compile the split-model sources against the same HCFP revision as CubicalReflection.
+# Lake keeps these objects in this package's build directory.
+
+[[lean_lib]]
+name = "ModalUniverses"
+srcDir = "../../formalization/ModalUniverses"
+
+[[lean_lib]]
+name = "SpaceFamilies"
+srcDir = "../../formalization/SpaceFamilies"
+
+[[lean_lib]]
+name = "FlatCriterion"
+srcDir = "../../formalization/FlatCriterion"
+
+[[lean_lib]]
+name = "ModalSTT"
+srcDir = "../../formalization/ModalSTT"
+
+[[lean_lib]]
+name = "GrothSyntax"
+srcDir = "../../formalization/GrothSyntax"
+
+[[lean_lib]]
+name = "RezkGeometry"
+srcDir = "../../formalization/RezkGeometry"
+roots = ["RezkTransfer", "FiniteDiagrams", "GroupoidTransfer", "RezkGeometry"]
+
+[[lean_lib]]
+name = "CoreComparison"
+srcDir = "../../formalization/CoreComparison"
+
+[[lean_lib]]
+name = "Multimodal"
+srcDir = "../../formalization/Multimodal"
+
+[[lean_lib]]
+name = "SpaceBridge"
+srcDir = "../../formalization/SpaceBridge"
+
+[[lean_lib]]
+name = "RelativeYoneda"
+srcDir = "../../formalization/RelativeYoneda"
+
+[[lean_lib]]
+name = "RezkComparison"
+srcDir = "../../formalization/RezkComparison"
+
+[[lean_lib]]
+name = "ReedyModal"
+srcDir = "../../formalization/ReedyModal"
+
+[[lean_lib]]
+name = "RepresentableYoneda"
+srcDir = "../../formalization/RepresentableYoneda"
+
+[[lean_lib]]
+name = "RezkAxes"
+srcDir = "../../formalization/RezkAxes"
+roots = ["RezkAxes", "YonedaBridge.Axes", "GroupoidAxes.Comparison", "GroupoidAxes.Restriction"]
+
+[[lean_lib]]
+name = "SpaceClassifier"
+srcDir = "../../formalization/SpaceClassifier"
+roots = ["SpaceClassifier", "InternalUniverse", "UniverseBridge", "Classifier", "UniverseExtension", "DirectedUniverse", "DirectedInverse", "DirectedTriangle", "SpaceCompleteness"]
+
+[[lean_lib]]
+name = "ReedyYoneda"
+srcDir = "../../formalization/ReedyYoneda"
+
+[[lean_lib]]
+name = "ReedyModel"
+srcDir = "../../formalization/ReedyModel"
+roots = ["ReedyModel", "ReedyModel.Transfer"]
+
+[[lean_lib]]
+name = "ModalCodes"
+srcDir = "../../formalization/ModalCodes"
+
+[[lean_lib]]
+name = "VerticalSlice"
+srcDir = "../../formalization/VerticalSlice"
+
+[[lean_lib]]
+name = "ArrowColumns"
+srcDir = "../../formalization/ArrowColumns"
+
+[[lean_lib]]
+name = "YonedaGeometry"
+srcDir = "../../formalization/YonedaGeometry"
+
+[[lean_lib]]
+name = "Reedy"
+srcDir = "../../formalization/Reedy"
+
+[[lean_lib]]
+name = "ModalSpaces"
+srcDir = "../../formalization/ModalSpaces"
+
+[[lean_lib]]
+name = "YonedaTransfer"
+srcDir = "../../formalization/YonedaTransfer"
+
+[[lean_lib]]
+name = "CovariantTransfer"
+srcDir = "../../formalization/CovariantTransfer"
+
+[[lean_lib]]
+name = "FreeSegal"
+srcDir = "../../formalization/FreeSegal"
+
+[[lean_lib]]
+name = "SegalParameter"
+srcDir = "../../formalization/SegalParameter"
+
+[[lean_lib]]
+name = "OpenReedy"
+srcDir = "../../formalization/OpenReedy"
+
+[[lean_lib]]
+name = "TaggedFamilies"
+srcDir = "../../formalization/TaggedFamilies"

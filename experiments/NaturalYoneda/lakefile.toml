@@ -1,0 +1,31 @@
+name = "NaturalYoneda"
+defaultTargets = ["NaturalYoneda", "FlatCore"]
+packagesDir = "../../.lake/groth"
+fixedToolchain = true
+
+[[require]]
+name = "TwistedHCFP"
+path = "../../formalization/TwistedHCFP"
+
+[[require]]
+name = "HigherToposTheory"
+git = "https://github.com/higher-category-formalization/higher-topos-theory.git"
+rev = "43d9eb0eca26c4ff94c0de3b5a28954c3028141e"
+
+[[require]]
+name = "lean-formalizations"
+git = "https://github.com/higher-category-formalization/lean-formalizations.git"
+rev = "47b7eaff35cff1cfbdd199064181d5cf44f5fbb3"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "NaturalYoneda"
+srcDir = "../../formalization/NaturalYoneda"
+
+[[lean_lib]]
+name = "FlatCore"
+srcDir = "NaturalYoneda"

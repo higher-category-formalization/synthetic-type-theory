@@ -1,0 +1,15 @@
+name = "HornLifts"
+defaultTargets = ["HornLifts"]
+packagesDir = "../../.lake/groth"
+fixedToolchain = true
+
+[[require]]
+name = "Straightening"
+path = "../../formalization/Straightening"
+
+[[lean_lib]]
+name = "LocalLifts"
+srcDir = "../../formalization/LocalLifts"
+
+[[lean_lib]]
+name = "HornLifts"

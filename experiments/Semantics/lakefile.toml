@@ -1,0 +1,9 @@
+name = "SemanticsPilot"
+defaultTargets = ["Semantics"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "Semantics"

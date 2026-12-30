@@ -1,0 +1,11 @@
+name = "OperadGeometry"
+defaultTargets = ["OperadGeometry"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "FinLifts"
+path = "../FinLifts"
+
+[[lean_lib]]
+name = "OperadGeometry"

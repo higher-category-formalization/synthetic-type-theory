@@ -1,0 +1,15 @@
+name = "FreeSegal"
+defaultTargets = ["FreeSegal"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "OpenReedy"
+path = "../OpenReedy"
+
+[[require]]
+name = "SegalParameter"
+path = "../SegalParameter"
+
+[[lean_lib]]
+name = "FreeSegal"

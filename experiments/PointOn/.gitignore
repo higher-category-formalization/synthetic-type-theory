@@ -1,0 +1,8 @@
+# The unmodified local copy of formalization/Foundation at bc9ab71.
+# See README.md for the tracked snapshot and reproduction instructions.
+/Foundation/
+/Tests/
+/Foundation.lean
+/lake-manifest.json
+/lakefile.toml
+/lean-toolchain

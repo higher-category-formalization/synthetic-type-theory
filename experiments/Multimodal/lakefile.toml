@@ -1,0 +1,10 @@
+name = "MultimodalPilot"
+defaultTargets = ["Examples"]
+fixedToolchain = true
+
+[[require]]
+name = "Multimodal"
+path = "../../formalization/Multimodal"
+
+[[lean_lib]]
+name = "Examples"

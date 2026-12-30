@@ -1,0 +1,17 @@
+name = "ReedyModel"
+defaultTargets = ["ReedyModel"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RSTTReedy"
+path = "../Reedy"
+
+[[require]]
+name = "HigherToposTheory"
+git = "https://github.com/higher-category-formalization/higher-topos-theory.git"
+rev = "937790821e8f0b22ef070743f3eaa8abfab7d1d9"
+
+[[lean_lib]]
+name = "ReedyModel"
+roots = ["ReedyModel", "ReedyModel.Transfer"]

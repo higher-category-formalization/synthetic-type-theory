@@ -1,0 +1,13 @@
+name = "OpenModelPilot"
+defaultTargets = ["OpenModels"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "OpenCopy"
+srcDir = "generated"
+
+[[lean_lib]]
+name = "OpenModels"

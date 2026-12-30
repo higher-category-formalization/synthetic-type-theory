@@ -1,0 +1,11 @@
+name = "HigherProbe"
+defaultTargets = ["HigherProbe"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "YonedaExamples"
+path = "../YonedaExamples"
+
+[[lean_lib]]
+name = "HigherProbe"

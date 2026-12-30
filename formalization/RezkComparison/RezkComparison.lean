@@ -1,0 +1,5 @@
+import RezkComparison.Discrete
+import RezkComparison.Groupoid
+import RezkComparison.ShapeRezk
+import RezkComparison.FunctorIso
+import RezkComparison.RepresentedData

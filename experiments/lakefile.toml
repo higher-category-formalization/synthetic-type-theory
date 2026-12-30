@@ -1,0 +1,5 @@
+name = "RSTTExperiments"
+defaultTargets = ["RSTT"]
+
+[[lean_lib]]
+name = "RSTT"

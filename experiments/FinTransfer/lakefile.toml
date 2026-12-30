@@ -1,0 +1,14 @@
+name = "FinTransferPilot"
+defaultTargets = ["FinTransfer"]
+
+[[require]]
+name = "RSTTFamilyTransfer"
+path = "../../formalization/FamilyTransfer"
+
+[[require]]
+name = "ModalFinPilot"
+path = "../ModalFin"
+
+[[lean_lib]]
+name = "FinTransfer"
+srcDir = "../../formalization/RezkExamples"

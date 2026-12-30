@@ -1,0 +1,20 @@
+name = "RezkExamples"
+defaultTargets = ["RezkExamples"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RezkGeometry"
+path = "../RezkGeometry"
+
+[[require]]
+name = "SpaceClassifier"
+path = "../SpaceClassifier"
+
+[[require]]
+name = "RSTTFamilyTransfer"
+path = "../FamilyTransfer"
+
+[[lean_lib]]
+name = "RezkExamples"
+roots = ["ModalFin", "FinTransfer", "ClassifyingDiagram", "FiniteApplications", "RezkExamples"]

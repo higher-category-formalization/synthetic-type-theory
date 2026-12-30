@@ -1,0 +1,11 @@
+name = "CoherentYoneda"
+defaultTargets = ["CoherentYoneda"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "SpaceBridge"
+path = "../SpaceBridge"
+
+[[lean_lib]]
+name = "CoherentYoneda"

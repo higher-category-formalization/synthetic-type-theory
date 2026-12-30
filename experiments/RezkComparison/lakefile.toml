@@ -1,0 +1,12 @@
+name = "RezkComparisonPilot"
+defaultTargets = ["RezkComparison"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyModel"
+path = "../../formalization/ReedyModel"
+
+[[lean_lib]]
+name = "RezkComparison"
+srcDir = "../../formalization/RezkComparison"

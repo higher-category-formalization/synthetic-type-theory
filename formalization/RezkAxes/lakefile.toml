@@ -1,0 +1,12 @@
+name = "RezkAxes"
+defaultTargets = ["RezkAxes"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RezkComparison"
+path = "../RezkComparison"
+
+[[lean_lib]]
+name = "RezkAxes"
+roots = ["RezkAxes", "YonedaBridge.Axes", "GroupoidAxes.Comparison", "GroupoidAxes.Restriction"]

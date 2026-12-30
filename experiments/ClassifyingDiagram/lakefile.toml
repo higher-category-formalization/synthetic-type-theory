@@ -1,0 +1,16 @@
+name = "ClassifyingDiagramPilot"
+defaultTargets = ["ClassifyingDiagram"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyModel"
+path = "../../formalization/ReedyModel"
+
+[[require]]
+name = "FinTransferPilot"
+path = "../FinTransfer"
+
+[[lean_lib]]
+name = "ClassifyingDiagram"
+srcDir = "../../formalization/RezkExamples"

@@ -1,0 +1,15 @@
+name = "SpaceFamilies"
+defaultTargets = ["SpaceFamilies"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "GrothSyntax"
+path = "../GrothSyntax"
+
+[[require]]
+name = "Cocartesian"
+path = "../Cocartesian"
+
+[[lean_lib]]
+name = "SpaceFamilies"

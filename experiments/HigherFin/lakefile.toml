@@ -1,0 +1,19 @@
+name = "HigherFin"
+defaultTargets = ["HigherFin"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RelativeYoneda"
+path = "../../formalization/RelativeYoneda"
+
+[[require]]
+name = "FinYoneda"
+path = "../FinYoneda"
+
+[[require]]
+name = "RezkComparisonPilot"
+path = "../RezkComparison"
+
+[[lean_lib]]
+name = "HigherFin"

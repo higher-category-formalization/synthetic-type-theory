@@ -1,0 +1,13 @@
+name = "YonedaComparisonPilot"
+defaultTargets = ["YonedaComparison"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[require]]
+name = "LiftComparisonPilot"
+path = "../LiftsComparison"
+
+[[lean_lib]]
+name = "YonedaComparison"

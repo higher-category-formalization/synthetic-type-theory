@@ -1,0 +1,10 @@
+name = "InternalUniversePilot"
+defaultTargets = ["InternalUniverse"]
+
+[[require]]
+name = "SimplicialModelPilot"
+path = "../SimplicialModels"
+
+[[lean_lib]]
+name = "InternalUniverse"
+srcDir = "../../formalization/SpaceClassifier"

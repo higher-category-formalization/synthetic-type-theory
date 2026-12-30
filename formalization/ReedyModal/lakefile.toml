@@ -1,0 +1,11 @@
+name = "ReedyModal"
+defaultTargets = ["ReedyModal"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ModalCodes"
+path = "../ModalCodes"
+
+[[lean_lib]]
+name = "ReedyModal"

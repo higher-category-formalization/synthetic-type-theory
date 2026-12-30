@@ -1,0 +1,9 @@
+name = "DependentLifts"
+defaultTargets = ["Lifts"]
+
+[[require]]
+name = "GeometricTransfer"
+path = "../Geometric"
+
+[[lean_lib]]
+name = "Lifts"

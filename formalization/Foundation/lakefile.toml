@@ -1,0 +1,33 @@
+name = "TypeTheoryFoundation"
+defaultTargets = ["Foundation", "FoundationTests"]
+
+[[lean_lib]]
+name = "Foundation"
+
+[[lean_lib]]
+name = "FoundationTests"
+roots = [
+  "Tests.Import",
+  "Tests.Contexts",
+  "Tests.Structural",
+  "Tests.Rules",
+  "Tests.Shapes",
+  "Tests.Interpretation",
+  "Tests.Ordinary.Simplicial",
+  "Tests.Ordinary.Binders",
+  "Tests.Ordinary.Structural",
+  "Tests.Ordinary.Derived",
+  "Tests.Extensions",
+  "Tests.Section3",
+  "Tests.Section4",
+  "Tests.Identity",
+  "Tests.Relative",
+  "Tests.Segal",
+  "Tests.Coherence",
+  "Tests.Anodyne",
+  "Tests.Tetrahedral",
+  "Tests.Functors",
+  "Tests.Yoneda",
+  "Tests.Axioms",
+  "Tests.Semantics",
+]

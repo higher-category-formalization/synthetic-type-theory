@@ -1,0 +1,55 @@
+name = "TriangulatedModel"
+defaultTargets = ["TriangulatedModel"]
+fixedToolchain = true
+packagesDir = "../../.lake/groth"
+
+[[require]]
+name = "CubicalReflection"
+path = "../CubicalReflection"
+
+[[lean_lib]]
+name = "TriangulatedModel"
+
+# Shared model-category lemmas checked against the same pins as CubicalReflection.
+[[lean_lib]]
+name = "ExtensionTools"
+srcDir = "../SpaceClassifier"
+roots = ["UniverseExtension.Extend", "UniverseExtension.Largest", "UniverseExtension.Theorem", "UniverseExtension.Equivalence"]
+
+[[lean_lib]]
+name = "ComprehensionTools"
+srcDir = "../Foundation"
+roots = ["Foundation.Semantics.Comprehension"]
+
+[[lean_lib]]
+name = "ModeTheory"
+srcDir = "../LICSModes"
+roots = ["LICSModes"]
+
+# The ordinary and flat-parameter rules share the LICS lock frame.
+[[lean_lib]]
+name = "SyntaxTools"
+srcDir = "../TriangulatedSyntax"
+roots = ["TriangulatedSyntax"]
+
+[[lean_lib]]
+name = "FlatRuleTools"
+srcDir = "../FlatParameters"
+roots = ["FlatParameters.Operations", "FlatParameters.Contexts", "FlatParameters.Identity",
+  "FlatParameters.Elimination", "FlatParameters.Conversion", "FlatParameters.UA",
+  "FlatParameters.Rules", "FlatParameters.Structural", "FlatParameters.Action",
+  "FlatParameters.Singleton", "FlatParameters.IdFiber", "FlatParameters.Based",
+  "FlatParameters.Paths", "FlatParameters.Map",
+  "FlatParameters.Reduce", "FlatParameters.LevelShift", "FlatParameters.Uniform",
+  "FlatParameters.Sketch", "FlatParameters.Engine", "FlatParameters.Script",
+  "FlatParameters.Deformation", "FlatParameters.EquivInd", "FlatParameters.Postcompose",
+  "FlatParameters.Projection", "FlatParameters.WeakFunext", "FlatParameters.Funext",
+  "FlatParameters.TrianglePath", "FlatParameters.SortedTriangle", "FlatParameters.Closed",
+  "FlatParameters.IntervalSorting", "FlatParameters.Inverse", "FlatParameters.FlatPath",
+  "FlatParameters.ClippedRaw"]
+
+# The common id/flat syntax has no model dependencies.
+[[lean_lib]]
+name = "ExplicitSubstitutions"
+srcDir = "../ModalSTT"
+roots = ["ModalSTT.Syntax", "ModalSTT.Structure", "ModalSTT.Extract"]

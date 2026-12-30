@@ -1,0 +1,11 @@
+name = "TwistedTransfer"
+defaultTargets = ["TwistedTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "YonedaExamples"
+path = "../YonedaExamples"
+
+[[lean_lib]]
+name = "TwistedTransfer"

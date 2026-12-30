@@ -1,0 +1,16 @@
+name = "FiniteApplications"
+defaultTargets = ["FiniteApplications"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "FiniteDiagrams"
+path = "../FiniteDiagrams"
+
+[[require]]
+name = "ClassifyingDiagramPilot"
+path = "../ClassifyingDiagram"
+
+[[lean_lib]]
+name = "FiniteApplications"
+srcDir = "../../formalization/RezkExamples"

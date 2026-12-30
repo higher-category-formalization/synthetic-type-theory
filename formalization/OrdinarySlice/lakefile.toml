@@ -1,0 +1,19 @@
+name = "OrdinarySlice"
+defaultTargets = ["OrdinarySlice"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyYoneda"
+path = "../ReedyYoneda"
+
+[[require]]
+name = "NerveReedy"
+path = "../NerveReedy"
+
+[[require]]
+name = "RSTTFamilyTransfer"
+path = "../FamilyTransfer"
+
+[[lean_lib]]
+name = "OrdinarySlice"

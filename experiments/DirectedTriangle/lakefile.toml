@@ -1,0 +1,12 @@
+name = "DirectedTrianglePilot"
+defaultTargets = ["DirectedTriangle"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "DirectedInversePilot"
+path = "../DirectedInverse"
+
+[[lean_lib]]
+name = "DirectedTriangle"
+srcDir = "../../formalization/SpaceClassifier"

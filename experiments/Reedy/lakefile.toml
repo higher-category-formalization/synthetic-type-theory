@@ -1,0 +1,24 @@
+name = "ReedyPilot"
+defaultTargets = ["Pilot"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "DependentLifts"
+path = "../Lifts"
+
+[[require]]
+name = "ReedyModel"
+path = "../../formalization/ReedyModel"
+
+[[require]]
+name = "InternalUniversePilot"
+path = "../InternalUniverse"
+
+[[lean_lib]]
+name = "Pilot"
+
+[[lean_lib]]
+name = "Classifier"
+roots = ["Classifier", "UniverseBridge"]
+srcDir = "../../formalization/SpaceClassifier"

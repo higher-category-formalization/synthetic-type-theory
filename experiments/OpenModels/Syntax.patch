@@ -1,0 +1,130 @@
+--- a/Ordinary/BaseChange.lean
++++ b/Ordinary/BaseChange.lean
+@@ -139,0 +140,3 @@
++  | .domainF i w => .domainF i (w.rebase hmap)
++  | .fiberF x => .fiberF (x.rebase hmap)
++  | .displayEq e => .displayEq (e.rebase hmap)
+--- a/Ordinary/Congruence.lean
++++ b/Ordinary/Congruence.lean
+@@ -54 +54 @@
+-set_option maxHeartbeats 800000 in
++set_option maxHeartbeats 2000000 in
+@@ -62,0 +63,2 @@
++  | _, .domainF i w => .domain i w
++  | _, .fiberF x => .depSym (.fiberF x) (fun h => .displayEq (x.natural.2 h))
+--- a/Ordinary/Derivation.lean
++++ b/Ordinary/Derivation.lean
+@@ -53,0 +54,5 @@
++  | domainF (i : Nat) : Derivation B Γ .ctx → Derivation B Γ (.ty (.domain i))
++  | fiberF {i : Nat} : Derivation B Γ (.tm a (.domain i)) →
++      Derivation B Γ (.ty (.depSym i a))
++  | displayEq {i : Nat} : Derivation B Γ (.eq a b (.domain i)) →
++      Derivation B Γ (.te (.depSym i a) (.depSym i b))
+--- a/Ordinary/Families.lean
++++ b/Ordinary/Families.lean
+@@ -20,0 +21,3 @@
++  | domain {m : Nat} {Γ : Ctx S n m} (i : Nat) : WFContext B Γ → Family B Γ (.domain i)
++  | depSym {m : Nat} {Γ : Ctx S n m} {i : Nat} {a : Tm S n m} :
++      IsType B Γ (.depSym i a) → Compares B Γ (.depSym i a) → Family B Γ (.depSym i a)
+@@ -33,0 +37,2 @@
++  | .domain i w => .domainF i w
++  | .depSym d _ => d
+@@ -42,0 +48,2 @@
++  | .domain i _ => fun h => .tyRefl (.domainF i h.left.target)
++  | .depSym _ r => r
+@@ -63,0 +71,7 @@
++  | .domain i _ => .domain i f.fit.target
++  | .depSym d r => by
++    refine .depSym (d.replace f.fit) ?_
++    intro k U Ω μ ν h
++    have t := r (f.pull h)
++    rw [← Ty.sub_comp, ← Ty.sub_comp] at t
++    exact t
+@@ -108,0 +123,5 @@
++  | .displayEq e =>
++    let z := Derivation.displayEq e
++    let r := z.regular.out
++    (fun g => .depSym r.2 (Compares.convert g.compare z),
++     fun g => .depSym r.1 (Compares.convert g.compare (.tySym z)))
+--- a/Ordinary/Inversion.lean
++++ b/Ordinary/Inversion.lean
+@@ -27 +27,2 @@
+-  | .unit => WFContext B Γ
++  | .unit | .domain _ => WFContext B Γ
++  | .depSym i a => HasType B Γ a (.domain i)
+@@ -33 +34,2 @@
+-  | .unitF w => w
++  | .unitF w | .domainF _ w => w
++  | .fiberF h => h
+--- a/Ordinary/PointBinder.lean
++++ b/Ordinary/PointBinder.lean
+@@ -136,0 +137,2 @@
++  | .domainF i w => .tyRefl (.domainF i (w.rebase (h.comp r.left)))
++  | .fiberF a => .displayEq (a.compareTermWith h r)
+--- a/Ordinary/Regularity.lean
++++ b/Ordinary/Regularity.lean
+@@ -27 +27 @@
+-set_option maxHeartbeats 800000 in
++set_option maxHeartbeats 2000000 in
+@@ -32,0 +33,5 @@
++  | .domainF _ w => ⟨w, ()⟩
++  | .fiberF a => ⟨a.regular.ctx, ()⟩
++  | .displayEq e =>
++    let r := e.regular
++    ⟨r.ctx, .fiberF r.out.2.1, .fiberF r.out.2.2⟩
+--- a/Ordinary/Substitution.lean
++++ b/Ordinary/Substitution.lean
+@@ -45 +45 @@
+-set_option maxHeartbeats 800000 in
++set_option maxHeartbeats 2000000 in
+@@ -53,0 +54,3 @@
++  | _, .domainF i w => .domainF i (w.act K h)
++  | _, .fiberF x => .fiberF (x.act K h)
++  | _, .displayEq e => .displayEq (e.replaceEq (K.fit h))
+--- a/Ordinary/Syntax.lean
++++ b/Ordinary/Syntax.lean
+@@ -32,0 +33,2 @@
++  | domain (i : Nat) : Ty S n m
++  | depSym (i : Nat) (a : Tm S n m) : Ty S n m
+@@ -68,0 +71,2 @@
++  | .domain i => .domain i
++  | .depSym i a => .depSym i (a.ren r)
+@@ -92,0 +97,2 @@
++  | .domain i => .domain i
++  | .depSym i a => .depSym i (a.ps ρ)
+@@ -128,0 +135,2 @@
++  | .domain i => .domain i
++  | .depSym i a => .depSym i (a.sub σ)
+@@ -156 +164 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -177 +185 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -190 +198 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -209 +217 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -228 +236 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -257 +265 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -277 +285 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -309 +317 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -328 +336 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+--- a/Ordinary/Weakening.lean
++++ b/Ordinary/Weakening.lean
+@@ -29,0 +30,3 @@
++  | .domainF i w => .domainF i (w.prepend w0)
++  | .fiberF x => .fiberF (x.prepend w0)
++  | .displayEq e => .displayEq (e.prepend w0)

@@ -1,0 +1,9 @@
+name = "DerivationSoundness"
+defaultTargets = ["Descent"]
+
+[[require]]
+name = "AbstractSoundnessPilot"
+path = "../AbstractSoundness"
+
+[[lean_lib]]
+name = "Descent"

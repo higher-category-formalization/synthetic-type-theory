@@ -1,0 +1,12 @@
+name = "DirectedUniversePilot"
+defaultTargets = ["DirectedUniverse"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "UniverseExtensionPilot"
+path = "../UniverseExtension"
+
+[[lean_lib]]
+name = "DirectedUniverse"
+srcDir = "../../formalization/SpaceClassifier"

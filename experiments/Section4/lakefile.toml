@@ -1,0 +1,9 @@
+name = "Section4Pilot"
+defaultTargets = ["Section4"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "Section4"

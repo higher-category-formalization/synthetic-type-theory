@@ -1,0 +1,11 @@
+name = "LocalLifts"
+defaultTargets = ["LocalLifts"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "Cocartesian"
+path = "../Cocartesian"
+
+[[lean_lib]]
+name = "LocalLifts"

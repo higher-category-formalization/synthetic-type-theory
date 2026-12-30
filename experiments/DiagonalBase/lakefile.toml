@@ -1,0 +1,9 @@
+name = "DiagonalBasePilot"
+defaultTargets = ["DiagonalBase"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "DiagonalBase"

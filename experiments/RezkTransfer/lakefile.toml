@@ -1,0 +1,12 @@
+name = "RezkTransfer"
+defaultTargets = ["RezkTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RezkComparison"
+path = "../../formalization/RezkComparison"
+
+[[lean_lib]]
+name = "RezkTransfer"
+srcDir = "../../formalization/RezkGeometry"

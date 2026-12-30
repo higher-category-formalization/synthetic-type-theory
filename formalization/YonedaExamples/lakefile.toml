@@ -1,0 +1,15 @@
+name = "YonedaExamples"
+defaultTargets = ["YonedaExamples"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "CoherentYoneda"
+path = "../CoherentYoneda"
+
+[[require]]
+name = "RezkExamples"
+path = "../RezkExamples"
+
+[[lean_lib]]
+name = "YonedaExamples"

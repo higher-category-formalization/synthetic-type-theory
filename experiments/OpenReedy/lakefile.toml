@@ -1,0 +1,15 @@
+name = "ReedyDiagonalTest"
+defaultTargets = ["DiagonalReading"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "OpenReedy"
+path = "../../formalization/OpenReedy"
+
+[[require]]
+name = "DiagonalBasePilot"
+path = "../DiagonalBase"
+
+[[lean_lib]]
+name = "DiagonalReading"

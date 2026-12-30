@@ -1,0 +1,6 @@
+name = "ModalFinPilot"
+defaultTargets = ["ModalFin"]
+
+[[lean_lib]]
+name = "ModalFin"
+srcDir = "../../formalization/RezkExamples"

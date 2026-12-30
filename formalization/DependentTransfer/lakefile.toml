@@ -1,0 +1,11 @@
+name = "DependentTransfer"
+defaultTargets = ["DependentTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RelativeYoneda"
+path = "../RelativeYoneda"
+
+[[lean_lib]]
+name = "DependentTransfer"

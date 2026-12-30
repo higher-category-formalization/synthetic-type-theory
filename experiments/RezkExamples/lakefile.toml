@@ -1,0 +1,20 @@
+name = "RezkExamples"
+defaultTargets = ["RezkExamples"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RezkGeometry"
+path = "../RezkGeometry"
+
+[[require]]
+name = "FiniteApplications"
+path = "../FiniteApplications"
+
+[[require]]
+name = "SpaceClassifier"
+path = "../../formalization/SpaceClassifier"
+
+[[lean_lib]]
+name = "RezkExamples"
+srcDir = "../../formalization/RezkExamples"

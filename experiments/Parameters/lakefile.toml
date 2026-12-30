@@ -1,0 +1,13 @@
+name = "ParametersPilot"
+defaultTargets = ["Parameters"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "ParamTheory"
+srcDir = "generated"
+
+[[lean_lib]]
+name = "Parameters"

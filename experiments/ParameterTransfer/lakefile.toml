@@ -1,0 +1,15 @@
+name = "ParameterTransferPilot"
+defaultTargets = ["ParameterTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyModel"
+path = "../../formalization/ReedyModel"
+
+[[require]]
+name = "OpenModelPilot"
+path = "../OpenModels"
+
+[[lean_lib]]
+name = "ParameterTransfer"

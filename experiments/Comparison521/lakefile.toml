@@ -1,0 +1,13 @@
+name = "Comparison521Pilot"
+defaultTargets = ["Comparison521"]
+
+[[require]]
+name = "GeometricTransfer"
+path = "../Geometric"
+
+[[require]]
+name = "SimplicialSoundPilot"
+path = "../SimplicialSound"
+
+[[lean_lib]]
+name = "Comparison521"

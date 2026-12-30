@@ -1,0 +1,12 @@
+name = "DirectedInversePilot"
+defaultTargets = ["DirectedInverse"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "DirectedUniversePilot"
+path = "../DirectedUniverse"
+
+[[lean_lib]]
+name = "DirectedInverse"
+srcDir = "../../formalization/SpaceClassifier"

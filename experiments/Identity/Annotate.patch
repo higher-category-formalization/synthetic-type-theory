@@ -1,0 +1,255 @@
+--- a/Foundation/RSTT/Ordinary/Derivation.lean
++++ b/Foundation/RSTT/Ordinary/Derivation.lean
+@@ -64 +64 @@
+-      Derivation B Γ (.tm (.j d) (Ty.jType A a C))
++      Derivation B Γ (.tm (.j (Ty.jType A a C) d) (Ty.jType A a C))
+@@ -67 +67 @@
+-      Derivation B Γ (.eq (.app (.app (.j d) a) (.refl a)) d
++      Derivation B Γ (.eq (.app (.app (.j (Ty.jType A a C) d) a) (.refl a)) d
+@@ -75 +75 @@
+-      Derivation B Γ (.eq (.j d) (.j d') (Ty.jType A a C))
++      Derivation B Γ (.eq (.j (Ty.jType A a C) d) (.j (Ty.jType A' a' C') d') (Ty.jType A a C))
+--- a/Foundation/RSTT/Ordinary/Syntax.lean
++++ b/Foundation/RSTT/Ordinary/Syntax.lean
+@@ -13,0 +14 @@
++mutual
+@@ -17 +18 @@
+-  | j (d : Tm S n m) : Tm S n m
++  | j (result : Ty S n m) (base : Tm S n m) : Tm S n m
+@@ -36,0 +38 @@
++end
+@@ -48,0 +51 @@
++mutual
+@@ -52 +55 @@
+-  | .j d => .j (d.ren r)
++  | .j R d => .j (R.ren r) (d.ren r)
+@@ -63,0 +67,9 @@
++def Ty.ren {n m k : Nat} (r : Fin m → Fin k) : Ty S n m → Ty S n k
++  | .unit => .unit
++  | .path A a b => .path (A.ren r) (a.ren r) (b.ren r)
++  | .pi A P => .pi (A.ren r) (P.ren (up r))
++  | .sigma A P => .sigma (A.ren r) (P.ren (up r))
++  | .ext φ ψ A a => .ext φ ψ (A.ren r) (a.ren r)
++end
++
++mutual
+@@ -67 +79 @@
+-  | .j d => .j (d.ps ρ)
++  | .j R d => .j (R.ps ρ) (d.ps ρ)
+@@ -84,0 +97 @@
++end
+@@ -97,0 +111 @@
++mutual
+@@ -101 +115 @@
+-  | .j d => .j (d.sub σ)
++  | .j R d => .j (R.sub σ) (d.sub σ)
+@@ -118,0 +133 @@
++end
+@@ -132,10 +147,16 @@
+-@[simp] theorem Tm.sub_id (x : Tm S n m) : x.sub Tm.var = x := by
+-  induction x <;> simp [sub, *]
+-
+-@[simp] theorem Ty.sub_id (A : Ty S n m) : A.sub Tm.var = A := by
+-  induction A <;> simp [sub, *]
+-
+-theorem Tm.ren_comp (t : Tm S n m) (r : Fin m → Fin k) (s : Fin k → Fin l) :
+-    (t.ren r).ren s = t.ren (fun i => s (r i)) := by
+-  induction t generalizing k l <;> simp [ren, *]
+-  congr 2
++mutual
++theorem Tm.sub_id {n m : Nat} (x : Tm S n m) : x.sub Tm.var = x :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.sub, TSub.lift_id, TSub.ps_var, Tm.sub_id, Ty.sub_id]
++
++theorem Ty.sub_id {n m : Nat} (x : Ty S n m) : x.sub Tm.var = x :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.sub, TSub.lift_id, TSub.ps_var, Tm.sub_id, Ty.sub_id]
++end
++attribute [simp] Tm.sub_id Ty.sub_id
++
++private theorem up_comp (r : Fin m → Fin k) (s : Fin k → Fin l) :
++    (fun i => up s (up r i)) = up (fun i => s (r i)) := by
+@@ -145,5 +166,28 @@
+-@[simp] theorem Tm.ps_id (a : Tm S n m) : a.ps Point.var = a := by
+-  induction a <;> simp [ps, *]
+-
+-@[simp] theorem Ty.ps_id (A : Ty S n m) : A.ps Point.var = A := by
+-  induction A <;> simp [ps, *]
++mutual
++theorem Tm.ren_comp {n m k l : Nat} (x : Tm S n m) (r : Fin m → Fin k) (s : Fin k → Fin l) :
++    (x.ren r).ren s = x.ren (fun i => s (r i)) :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.ren, up_comp, Tm.ren_comp, Ty.ren_comp]
++
++theorem Ty.ren_comp {n m k l : Nat} (x : Ty S n m) (r : Fin m → Fin k) (s : Fin k → Fin l) :
++    (x.ren r).ren s = x.ren (fun i => s (r i)) :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.ren, up_comp, Tm.ren_comp, Ty.ren_comp]
++end
++
++mutual
++theorem Tm.ps_id {n m : Nat} (x : Tm S n m) : x.ps Point.var = x :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.ps, Tope.subst_id, Point.subst_id, PSub.lift_id, Tm.ps_id, Ty.ps_id]
++
++theorem Ty.ps_id {n m : Nat} (x : Ty S n m) : x.ps Point.var = x :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.ps, PSub.lift_id, Tm.ps_id, Ty.ps_id]
++end
++attribute [simp] Tm.ps_id Ty.ps_id
+@@ -154,7 +198,14 @@
+-theorem Tm.ps_comp (x : Tm S n m) (ρ : PSub S n k) (τ : PSub S k l) :
+-    (x.ps ρ).ps τ = x.ps (PSub.comp ρ τ) := by
+-  induction x generalizing k l <;> simp [ps, Tope.subst_comp, Point.subst_comp, PSub.lift_comp, *]
+-
+-theorem Ty.ps_comp (A : Ty S n m) (ρ : PSub S n k) (τ : PSub S k l) :
+-    (A.ps ρ).ps τ = A.ps (PSub.comp ρ τ) := by
+-  induction A generalizing k l <;> simp [ps, Tm.ps_comp, PSub.lift_comp, *]
++mutual
++theorem Tm.ps_comp {n m k l : Nat} (x : Tm S n m) (ρ : PSub S n k) (τ : PSub S k l) :
++    (x.ps ρ).ps τ = x.ps (PSub.comp ρ τ) :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.ps, Tope.subst_comp, Point.subst_comp, PSub.lift_comp, Tm.ps_comp, Ty.ps_comp]
++
++theorem Ty.ps_comp {n m k l : Nat} (x : Ty S n m) (ρ : PSub S n k) (τ : PSub S k l) :
++    (x.ps ρ).ps τ = x.ps (PSub.comp ρ τ) :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.ps, PSub.lift_comp, Tm.ps_comp, Ty.ps_comp]
++end
+@@ -166,3 +217,14 @@
+-theorem Tm.ren_ps (x : Tm S n m) (r : Fin m → Fin l) (ρ : PSub S n k) :
+-    (x.ren r).ps ρ = (x.ps ρ).ren r := by
+-  induction x generalizing k l <;> simp [ren, ps, *]
++mutual
++theorem Tm.ren_ps {n m k l : Nat} (x : Tm S n m) (r : Fin m → Fin l) (ρ : PSub S n k) :
++    (x.ren r).ps ρ = (x.ps ρ).ren r :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.ren, Tm.ps, Tm.ren_ps, Ty.ren_ps]
++
++theorem Ty.ren_ps {n m k l : Nat} (x : Ty S n m) (r : Fin m → Fin l) (ρ : PSub S n k) :
++    (x.ren r).ps ρ = (x.ps ρ).ren r :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.ren, Ty.ps, Tm.ren_ps, Ty.ren_ps]
++end
+@@ -175,15 +237,43 @@
+-theorem Tm.sub_ren (t : Tm S n m) (σ : TSub S n m k) (r : Fin k → Fin l) :
+-    (t.sub σ).ren r = t.sub (fun i => (σ i).ren r) := by
+-  induction t generalizing k l <;> simp [sub, ren, *]
+-  · congr 2
+-    funext i
+-    cases i using Fin.cases <;> simp [TSub.lift, up, ren, ren_comp]
+-  · exact congrArg (fun f => Tm.sub f _) (funext fun i => ((σ i).ren_ps r .weaken).symm)
+-
+-theorem Tm.ren_sub (t : Tm S n m) (r : Fin m → Fin k) (σ : TSub S n k l) :
+-    (t.ren r).sub σ = t.sub (fun i => σ (r i)) := by
+-  induction t generalizing k l <;> simp [sub, ren, *]
+-  · congr 2
+-    funext i
+-    cases i using Fin.cases <;> rfl
+-  · rfl
++private theorem TSub.lift_ren (σ : TSub S n m k) (r : Fin k → Fin l) :
++    (fun i => (lift σ i).ren (up r)) = lift (fun i => (σ i).ren r) := by
++  funext i
++  cases i using Fin.cases <;> simp [lift, up, Tm.ren, Tm.ren_comp]
++
++private theorem TSub.ps_ren (σ : TSub S n m k) (r : Fin k → Fin l) :
++    (fun i => (ps .weaken σ i).ren r) = ps .weaken (fun i => (σ i).ren r) :=
++  funext fun i => ((σ i).ren_ps r .weaken).symm
++
++mutual
++theorem Tm.sub_ren {n m k l : Nat} (x : Tm S n m) (σ : TSub S n m k) (r : Fin k → Fin l) :
++    (x.sub σ).ren r = x.sub (fun i => (σ i).ren r) :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.sub, Tm.ren, TSub.lift_ren, TSub.ps_ren, Tm.sub_ren, Ty.sub_ren]
++
++theorem Ty.sub_ren {n m k l : Nat} (x : Ty S n m) (σ : TSub S n m k) (r : Fin k → Fin l) :
++    (x.sub σ).ren r = x.sub (fun i => (σ i).ren r) :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.sub, Ty.ren, TSub.lift_ren, TSub.ps_ren, Tm.sub_ren, Ty.sub_ren]
++end
++
++private theorem TSub.ren_lift (r : Fin m → Fin k) (σ : TSub S n k l) :
++    (fun i => lift σ (up r i)) = lift (fun i => σ (r i)) := by
++  funext i
++  cases i using Fin.cases <;> rfl
++
++mutual
++theorem Tm.ren_sub {n m k l : Nat} (x : Tm S n m) (r : Fin m → Fin k) (σ : TSub S n k l) :
++    (x.ren r).sub σ = x.sub (fun i => σ (r i)) :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.sub, Tm.ren, TSub.ren_lift, Tm.ren_sub, Ty.ren_sub] <;> rfl
++
++theorem Ty.ren_sub {n m k l : Nat} (x : Ty S n m) (r : Fin m → Fin k) (σ : TSub S n k l) :
++    (x.ren r).sub σ = x.sub (fun i => σ (r i)) :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.sub, Ty.ren, TSub.ren_lift, Tm.ren_sub, Ty.ren_sub] <;> rfl
++end
+@@ -208,8 +298,14 @@
+-theorem Tm.mixed (x : Tm S n m) (σ : TSub S n m l) (ρ : PSub S n k) :
+-    (x.sub σ).ps ρ = (x.ps ρ).sub (TSub.ps ρ σ) := by
+-  induction x generalizing k l <;> simp [sub, ps, TSub.ps_lift, TSub.ps_ps, PSub.weaken_lift, *]
+-  rfl
+-
+-theorem Ty.mixed (A : Ty S n m) (σ : TSub S n m l) (ρ : PSub S n k) :
+-    (A.sub σ).ps ρ = (A.ps ρ).sub (TSub.ps ρ σ) := by
+-  induction A generalizing k l <;> simp [sub, ps, Tm.mixed, TSub.ps_lift, TSub.ps_ps, PSub.weaken_lift, *]
++mutual
++theorem Tm.mixed {n m k l : Nat} (x : Tm S n m) (σ : TSub S n m l) (ρ : PSub S n k) :
++    (x.sub σ).ps ρ = (x.ps ρ).sub (TSub.ps ρ σ) :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.sub, Tm.ps, TSub.ps_lift, TSub.ps_ps, PSub.weaken_lift, Tm.mixed, Ty.mixed] <;> rfl
++
++theorem Ty.mixed {n m k l : Nat} (x : Ty S n m) (σ : TSub S n m l) (ρ : PSub S n k) :
++    (x.sub σ).ps ρ = (x.ps ρ).sub (TSub.ps ρ σ) :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.sub, Ty.ps, TSub.ps_lift, TSub.ps_ps, PSub.weaken_lift, Tm.mixed, Ty.mixed] <;> rfl
++end
+@@ -221,8 +317,14 @@
+-theorem Tm.sub_comp (x : Tm S n m) (σ : TSub S n m k) (τ : TSub S n k l) :
+-    (x.sub σ).sub τ = x.sub (TSub.comp σ τ) := by
+-  induction x generalizing k l <;> simp [sub, TSub.lift_comp, TSub.ps_comp, *]
+-  rfl
+-
+-theorem Ty.sub_comp (A : Ty S n m) (σ : TSub S n m k) (τ : TSub S n k l) :
+-    (A.sub σ).sub τ = A.sub (TSub.comp σ τ) := by
+-  induction A generalizing k l <;> simp [sub, Tm.sub_comp, TSub.lift_comp, TSub.ps_comp, *]
++mutual
++theorem Tm.sub_comp {n m k l : Nat} (x : Tm S n m) (σ : TSub S n m k) (τ : TSub S n k l) :
++    (x.sub σ).sub τ = x.sub (TSub.comp σ τ) :=
++  match x with
++  | .var .. | .unit | .j .. | .refl .. | .abort | .glue .. | .lam .. | .app ..
++  | .pair .. | .fst .. | .snd .. | .extLam .. | .eval .. => by
++    simp only [Tm.sub, TSub.lift_comp, TSub.ps_comp, Tm.sub_comp, Ty.sub_comp] <;> rfl
++
++theorem Ty.sub_comp {n m k l : Nat} (x : Ty S n m) (σ : TSub S n m k) (τ : TSub S n k l) :
++    (x.sub σ).sub τ = x.sub (TSub.comp σ τ) :=
++  match x with
++  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++    simp only [Ty.sub, TSub.lift_comp, TSub.ps_comp, Tm.sub_comp, Ty.sub_comp] <;> rfl
++end
+@@ -317 +418,0 @@
+-

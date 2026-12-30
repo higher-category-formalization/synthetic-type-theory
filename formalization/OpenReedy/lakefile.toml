@@ -1,0 +1,11 @@
+name = "OpenReedy"
+defaultTargets = ["OpenReedy"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "TaggedFamilies"
+path = "../TaggedFamilies"
+
+[[lean_lib]]
+name = "OpenReedy"

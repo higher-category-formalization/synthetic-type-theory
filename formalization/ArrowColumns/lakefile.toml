@@ -1,0 +1,11 @@
+name = "ArrowColumns"
+defaultTargets = ["ArrowColumns"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyModel"
+path = "../ReedyModel"
+
+[[lean_lib]]
+name = "ArrowColumns"

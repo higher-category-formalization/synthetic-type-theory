@@ -1,0 +1,9 @@
+name = "SimplicialSoundPilot"
+defaultTargets = ["SimplicialSound"]
+
+[[require]]
+name = "SimplicialModelPilot"
+path = "../SimplicialModels"
+
+[[lean_lib]]
+name = "SimplicialSound"

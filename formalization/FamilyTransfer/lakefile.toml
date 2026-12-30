@@ -1,0 +1,13 @@
+name = "RSTTFamilyTransfer"
+defaultTargets = ["FamilyTransfer"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../Foundation"
+
+[[require]]
+name = "RSTTDiagrams"
+path = "../Diagrams"
+
+[[lean_lib]]
+name = "FamilyTransfer"

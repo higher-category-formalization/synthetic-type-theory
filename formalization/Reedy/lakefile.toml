@@ -1,0 +1,21 @@
+name = "RSTTReedy"
+defaultTargets = ["Reedy"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RSTTDiagrams"
+path = "../Diagrams"
+
+[[require]]
+name = "lean-formalizations"
+git = "https://github.com/higher-category-formalization/lean-formalizations.git"
+rev = "add9228c0df77a23adcc9653d123929c556bdde1"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Reedy"

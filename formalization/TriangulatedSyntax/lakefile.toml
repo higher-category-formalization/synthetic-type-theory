@@ -1,0 +1,6 @@
+name = "TriangulatedSyntax"
+defaultTargets = ["TriangulatedSyntax"]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "TriangulatedSyntax"

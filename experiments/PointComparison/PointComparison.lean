@@ -1,0 +1,7 @@
+import PointComparison.Exchange
+import PointComparison.Diagonal
+import PointComparison.Full
+import PointComparison.Restriction
+import PointComparison.Displayed
+import PointComparison.Separation
+import PointComparison.Six

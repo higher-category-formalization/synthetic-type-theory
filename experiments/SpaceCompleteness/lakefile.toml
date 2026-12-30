@@ -1,0 +1,24 @@
+name = "SpaceCompleteness"
+defaultTargets = ["SpaceCompleteness"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "DirectedTrianglePilot"
+path = "../DirectedTriangle"
+
+[[require]]
+name = "RezkComparisonPilot"
+path = "../RezkComparison"
+
+[[require]]
+name = "RelativeYoneda"
+path = "../../formalization/RelativeYoneda"
+
+[[require]]
+name = "ClassifyingDiagramPilot"
+path = "../ClassifyingDiagram"
+
+[[lean_lib]]
+name = "SpaceCompleteness"
+srcDir = "../../formalization/SpaceClassifier"

@@ -1,0 +1,24 @@
+name = "RezkGeometry"
+defaultTargets = ["RezkGeometry"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RezkTransfer"
+path = "../RezkTransfer"
+
+[[require]]
+name = "RelativeYoneda"
+path = "../../formalization/RelativeYoneda"
+
+[[require]]
+name = "FiniteDiagrams"
+path = "../FiniteDiagrams"
+
+[[require]]
+name = "GroupoidTransfer"
+path = "../GroupoidTransfer"
+
+[[lean_lib]]
+name = "RezkGeometry"
+srcDir = "../../formalization/RezkGeometry"

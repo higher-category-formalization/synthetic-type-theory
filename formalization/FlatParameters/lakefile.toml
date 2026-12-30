@@ -1,0 +1,14 @@
+name = "FlatParameters"
+defaultTargets = ["FlatParameters"]
+fixedToolchain = true
+
+[[require]]
+name = "TriangulatedSyntax"
+path = "../TriangulatedSyntax"
+
+[[require]]
+name = "LICSModes"
+path = "../LICSModes"
+
+[[lean_lib]]
+name = "FlatParameters"

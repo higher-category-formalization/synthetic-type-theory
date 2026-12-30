@@ -1,0 +1,21 @@
+name = "HAComparison"
+defaultTargets = ["HAComparison"]
+packagesDir = "../../.lake/ha"
+fixedToolchain = true
+
+[[require]]
+name = "FinLifts"
+path = "../../experiments/FinLifts"
+
+[[require]]
+name = "HigherAlgebra"
+git = "https://github.com/higher-category-formalization/higher-algebra.git"
+rev = "7bbeff83d7f138fe259cc343f6b9094cc249d6db"
+
+[[require]]
+name = "HigherToposTheory"
+git = "https://github.com/higher-category-formalization/higher-topos-theory.git"
+rev = "4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe"
+
+[[lean_lib]]
+name = "HAComparison"

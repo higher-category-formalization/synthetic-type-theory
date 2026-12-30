@@ -1,0 +1,10 @@
+name = "WeightedTransfer"
+defaultTargets = ["WeightedRegression"]
+
+[[require]]
+name = "RSTTDiagrams"
+path = "../../formalization/Diagrams"
+
+[[lean_lib]]
+name = "WeightedRegression"
+roots = ["Checks"]

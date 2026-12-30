@@ -1,0 +1,13 @@
+name = "PointComparisonPilot"
+defaultTargets = ["PointComparison", "Replay"]
+
+[[lean_lib]]
+name = "Foundation"
+srcDir = "generated"
+
+[[lean_lib]]
+name = "PointComparison"
+
+[[lean_lib]]
+name = "Replay"
+srcDir = "generated"

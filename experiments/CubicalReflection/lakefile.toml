@@ -1,0 +1,11 @@
+name = "CubicalPilot"
+defaultTargets = ["CubicalPilot"]
+fixedToolchain = true
+packagesDir = "../../.lake/groth"
+
+[[require]]
+name = "CubicalReflection"
+path = "../../formalization/CubicalReflection"
+
+[[lean_lib]]
+name = "CubicalPilot"

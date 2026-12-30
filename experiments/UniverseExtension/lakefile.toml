@@ -1,0 +1,12 @@
+name = "UniverseExtensionPilot"
+defaultTargets = ["UniverseExtension"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyPilot"
+path = "../Reedy"
+
+[[lean_lib]]
+name = "UniverseExtension"
+srcDir = "../../formalization/SpaceClassifier"

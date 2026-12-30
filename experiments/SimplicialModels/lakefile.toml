@@ -1,0 +1,9 @@
+name = "SimplicialModelPilot"
+defaultTargets = ["SimplicialModels"]
+
+[[require]]
+name = "RSTTDiagrams"
+path = "../../formalization/Diagrams"
+
+[[lean_lib]]
+name = "SimplicialModels"

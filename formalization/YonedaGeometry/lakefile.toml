@@ -1,0 +1,11 @@
+name = "YonedaGeometry"
+defaultTargets = ["YonedaGeometry"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "YonedaTransfer"
+path = "../YonedaTransfer"
+
+[[lean_lib]]
+name = "YonedaGeometry"

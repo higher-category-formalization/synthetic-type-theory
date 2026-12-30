@@ -1,0 +1,15 @@
+name = "ModalSTT"
+defaultTargets = ["ModalSTT"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "CoreComparison"
+path = "../CoreComparison"
+
+[[require]]
+name = "Multimodal"
+path = "../Multimodal"
+
+[[lean_lib]]
+name = "ModalSTT"

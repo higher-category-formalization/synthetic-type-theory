@@ -1,0 +1,15 @@
+name = "CoreComparison"
+defaultTargets = ["CoreComparison"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "SpaceBridge"
+path = "../SpaceBridge"
+
+[[require]]
+name = "ReedyModal"
+path = "../ReedyModal"
+
+[[lean_lib]]
+name = "CoreComparison"

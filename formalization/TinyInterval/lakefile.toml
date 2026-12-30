@@ -1,0 +1,6 @@
+name = "TinyInterval"
+defaultTargets = ["TinyInterval"]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "TinyInterval"

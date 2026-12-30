@@ -1,0 +1,142 @@
+--- a/Foundation/RSTT/Ordinary/BaseChange.lean
++++ b/Foundation/RSTT/Ordinary/BaseChange.lean
+@@ -195,0 +196,16 @@
++  | .idElim r x d => by
++    have r₁ := r.rebase hmap
++    have d₁ := d.rebase hmap
++    simp only [Judgment.ps, Tm.ps, Ty.jType_ps, Ty.atPath_ps] at r₁ d₁ ⊢
++    exact .idElim r₁ (x.rebase hmap) d₁
++  | .jBeta r x d => by
++    have r₁ := r.rebase hmap
++    have d₁ := d.rebase hmap
++    simp only [Judgment.ps, Tm.ps, Ty.jType_ps, Ty.atPath_ps] at r₁ d₁ ⊢
++    exact .jBeta r₁ (x.rebase hmap) d₁
++  | .jEq r e x f d => by
++    have r₁ := r.rebase hmap
++    have f₁ := f.rebase hmap
++    have d₁ := d.rebase hmap
++    simp only [Judgment.ps, Tm.ps, Ty.jType_ps, Ty.atPath_ps] at r₁ f₁ d₁ ⊢
++    exact .jEq r₁ (e.rebase hmap) (x.rebase hmap) f₁ d₁
+--- a/Foundation/RSTT/Ordinary/Congruence.lean
++++ b/Foundation/RSTT/Ordinary/Congruence.lean
+@@ -83,0 +84,8 @@
++  | _, .idElim r x d =>
++    ⟨r.natural, by
++      intro l U Θ σ τ h
++      have e := r.natural.compare h
++      have f := d.natural.1.compare h
++      have b := d.natural.2 h
++      simp only [Ty.atPath_sub, Ty.jType_sub, Tm.sub] at e f b ⊢
++      exact .jEq e (x.natural.1.compare h) (x.natural.2 h) f b⟩
+--- a/Foundation/RSTT/Ordinary/Derivation.lean
++++ b/Foundation/RSTT/Ordinary/Derivation.lean
+@@ -60,0 +61,15 @@
++  /-- Based path induction. R packages both domains and the full motive. -/
++  | idElim : Derivation B Γ (.ty (Ty.jType A a C)) → Derivation B Γ (.tm a A) →
++      Derivation B Γ (.tm d (Ty.atPath C a (.refl a))) →
++      Derivation B Γ (.tm (.j d) (Ty.jType A a C))
++  | jBeta : Derivation B Γ (.ty (Ty.jType A a C)) → Derivation B Γ (.tm a A) →
++      Derivation B Γ (.tm d (Ty.atPath C a (.refl a))) →
++      Derivation B Γ (.eq (.app (.app (.j d) a) (.refl a)) d
++        (Ty.atPath C a (.refl a)))
++  /-- Compare the two Π telescopes, the basepoints and the base cases.
++  Expose the two conversions needed to type the right side. -/
++  | jEq : Derivation B Γ (.te (Ty.jType A a C) (Ty.jType A' a' C')) →
++      Derivation B Γ (.te A A') → Derivation B Γ (.eq a a' A) →
++      Derivation B Γ (.te (Ty.atPath C a (.refl a)) (Ty.atPath C' a' (.refl a'))) →
++      Derivation B Γ (.eq d d' (Ty.atPath C a (.refl a))) →
++      Derivation B Γ (.eq (.j d) (.j d') (Ty.jType A a C))
+--- a/Foundation/RSTT/Ordinary/Inversion.lean
++++ b/Foundation/RSTT/Ordinary/Inversion.lean
+@@ -55,0 +56,11 @@
++
++/-- Apply a curried eliminator. The second domain specializes to Id a b. -/
++def Derivation.applyJ {C : Ty S n (m+2)} {b p : Tm S n m}
++    (j : HasType B Γ f (Ty.jType A a C)) (x : HasType B Γ b A)
++    (q : HasType B Γ p (.path A a b)) :
++    HasType B Γ (.app (.app f b) p) (C.atPath b p) := by
++  have u := Derivation.app j x
++  simp only [Ty.sub, Tm.sub, Tm.sub_comp, Ty.sub_comp] at u
++  have h : TSub.comp TSub.shift (TSub.one b) = Tm.var := rfl
++  rw [h, Ty.sub_id, Tm.sub_id] at u
++  exact .app u q
+--- a/Foundation/RSTT/Ordinary/Regularity.lean
++++ b/Foundation/RSTT/Ordinary/Regularity.lean
+@@ -100,0 +101,10 @@
++  | .idElim r _ _ => ⟨r.regular.ctx, r⟩
++  | .jBeta r a d =>
++    let z := d.regular
++    ⟨z.ctx, z.out, (Derivation.idElim r a d).applyJ a (.introId a), d⟩
++  | .jEq r e a f d =>
++    let h := r.regular
++    let x := a.regular.out.2
++    let y := d.regular.out.2
++    ⟨h.ctx, h.out.1, .idElim h.out.1 x.1 y.1,
++      .conv (.idElim h.out.2 (.conv x.2 e) (.conv y.2 f)) (.tySym r)⟩
+--- a/Foundation/RSTT/Ordinary/Substitution.lean
++++ b/Foundation/RSTT/Ordinary/Substitution.lean
+@@ -95,0 +96,5 @@
++  | _, .idElim r x d => by
++    have r₁ := r.act K h
++    have d₁ := d.act K h
++    simp only [Judgment.sub, Tm.sub, Ty.jType_sub, Ty.atPath_sub] at r₁ d₁ ⊢
++    exact .idElim r₁ (x.act K h) d₁
+--- a/Foundation/RSTT/Ordinary/Syntax.lean
++++ b/Foundation/RSTT/Ordinary/Syntax.lean
+@@ -16,0 +17 @@
++  | j (d : Tm S n m) : Tm S n m
+@@ -50,0 +52 @@
++  | .j d => .j (d.ren r)
+@@ -64,0 +67 @@
++  | .j d => .j (d.ps ρ)
+@@ -97,0 +101 @@
++  | .j d => .j (d.sub σ)
+@@ -312,0 +317,29 @@
++
++/-- Telescope of based path induction, packaged as a curried result type.
++The newest variable in C is the path, the next is its endpoint. -/
++def Ty.jType (A : Ty S n m) (a : Tm S n m) (C : Ty S n (m+2)) : Ty S n m :=
++  .pi A (.pi (.path (A.sub TSub.shift) (a.sub TSub.shift) (.var 0)) C)
++
++def Ty.atPath (C : Ty S n (m+2)) (b q : Tm S n m) : Ty S n m :=
++  (C.sub (TSub.lift (TSub.one b))).sub (TSub.one q)
++
++theorem Ty.jType_sub (A : Ty S n m) (a : Tm S n m) (C : Ty S n (m+2)) (σ : TSub S n m k) :
++    (A.jType a C).sub σ = (A.sub σ).jType (a.sub σ) (C.sub (TSub.lift (TSub.lift σ))) := by
++  simp only [jType, sub, Tm.sub, Ty.sub_comp, TSub.shift_lift, Tm.shift_sub]
++  rfl
++
++theorem Ty.jType_ps (A : Ty S n m) (a : Tm S n m) (C : Ty S n (m+2)) (ρ : PSub S n k) :
++    (A.jType a C).ps ρ = (A.ps ρ).jType (a.ps ρ) (C.ps ρ) := by
++  simp only [jType, ps, Ty.mixed, Tm.mixed, Tm.ps]
++  rfl
++
++theorem Ty.atPath_sub (C : Ty S n (m+2)) (b q : Tm S n m) (σ : TSub S n m k) :
++    (C.atPath b q).sub σ =
++      (C.sub (TSub.lift (TSub.lift σ))).atPath (b.sub σ) (q.sub σ) := by
++  rw [atPath, atPath, Ty.inst_sub, Ty.sub_comp _ _ (TSub.lift σ),
++    Ty.sub_comp _ (TSub.lift (TSub.lift σ)), TSub.lift_comp, TSub.lift_comp, TSub.one_comp]
++
++theorem Ty.atPath_ps (C : Ty S n (m+2)) (b q : Tm S n m) (ρ : PSub S n k) :
++    (C.atPath b q).ps ρ = (C.ps ρ).atPath (b.ps ρ) (q.ps ρ) := by
++  simp only [atPath, Ty.mixed, TSub.ps_one, TSub.ps_lift]
++
+--- a/Foundation/RSTT/Ordinary/Weakening.lean
++++ b/Foundation/RSTT/Ordinary/Weakening.lean
+@@ -102,0 +103,16 @@
++  | .idElim r x d => by
++    have r₁ := r.prepend w0
++    have d₁ := d.prepend w0
++    simp only [Judgment.sub, Tm.sub, Ty.jType_sub, Ty.atPath_sub, front_lift] at r₁ d₁ ⊢
++    exact .idElim r₁ (x.prepend w0) d₁
++  | .jBeta r x d => by
++    have r₁ := r.prepend w0
++    have d₁ := d.prepend w0
++    simp only [Judgment.sub, Tm.sub, Ty.jType_sub, Ty.atPath_sub, front_lift] at r₁ d₁ ⊢
++    exact .jBeta r₁ (x.prepend w0) d₁
++  | .jEq r e x f d => by
++    have r₁ := r.prepend w0
++    have f₁ := f.prepend w0
++    have d₁ := d.prepend w0
++    simp only [Judgment.sub, Tm.sub, Ty.jType_sub, Ty.atPath_sub, front_lift] at r₁ f₁ d₁ ⊢
++    exact .jEq r₁ (e.prepend w0) (x.prepend w0) f₁ d₁

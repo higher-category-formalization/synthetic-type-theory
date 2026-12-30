@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "Multimodal",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../formalization/Multimodal",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "MultimodalPilot",
+ "lakeDir": ".lake",
+ "fixedToolchain": true}

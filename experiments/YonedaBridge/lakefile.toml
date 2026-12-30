@@ -1,0 +1,22 @@
+name = "YonedaBridge"
+defaultTargets = ["YonedaBridge"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RepresentableYoneda"
+path = "../../formalization/RepresentableYoneda"
+
+# List experiment-only modules explicitly so this library does not claim the shared axis module.
+[[lean_lib]]
+name = "YonedaBridge"
+roots = []
+globs = [
+  "YonedaBridge", "YonedaBridge.Evaluation", "YonedaBridge.Fiber", "YonedaBridge.Lift",
+  "YonedaBridge.Printed", "YonedaBridge.Restriction", "YonedaBridge.Strict"
+]
+
+[[lean_lib]]
+name = "YonedaAxes"
+srcDir = "../../formalization/RezkAxes"
+roots = ["YonedaBridge.Axes"]

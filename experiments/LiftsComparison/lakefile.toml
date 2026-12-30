@@ -1,0 +1,13 @@
+name = "LiftComparisonPilot"
+defaultTargets = ["LiftsComparison"]
+
+[[require]]
+name = "DependentLifts"
+path = "../Lifts"
+
+[[require]]
+name = "NerveYonedaPilot"
+path = "../NerveYoneda"
+
+[[lean_lib]]
+name = "LiftsComparison"

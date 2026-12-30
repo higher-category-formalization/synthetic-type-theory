@@ -1,0 +1,9 @@
+name = "SegalPilot"
+defaultTargets = ["SegalPilot"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "SegalPilot"

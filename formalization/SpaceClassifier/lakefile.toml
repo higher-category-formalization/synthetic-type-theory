@@ -1,0 +1,12 @@
+name = "SpaceClassifier"
+defaultTargets = ["SpaceClassifier"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RezkComparison"
+path = "../RezkComparison"
+
+[[lean_lib]]
+name = "SpaceClassifier"
+roots = ["SpaceClassifier", "InternalUniverse", "UniverseBridge", "Classifier", "UniverseExtension", "DirectedUniverse", "DirectedInverse", "DirectedTriangle", "SpaceCompleteness"]

@@ -1,0 +1,23 @@
+name = "GroupoidAxes"
+defaultTargets = ["GroupoidAxes"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "YonedaBridge"
+path = "../YonedaBridge"
+
+[[require]]
+name = "HigherFin"
+path = "../HigherFin"
+
+# Keep the examples local while reusing the shared comparisons at their original module names.
+[[lean_lib]]
+name = "GroupoidAxes"
+roots = []
+globs = ["GroupoidAxes", "GroupoidAxes.Loops", "GroupoidAxes.Decoration"]
+
+[[lean_lib]]
+name = "GroupoidComparison"
+srcDir = "../../formalization/RezkAxes"
+roots = ["GroupoidAxes.Comparison", "GroupoidAxes.Restriction"]

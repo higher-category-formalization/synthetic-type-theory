@@ -1,0 +1,16 @@
+name = "GrothAction"
+defaultTargets = ["GrothAction"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "GrothSyntax"
+path = "../../formalization/GrothSyntax"
+
+[[require]]
+name = "DiagramTransport"
+path = "../../formalization/DiagramTransport"
+
+[[lean_lib]]
+name = "GrothAction"
+srcDir = "../../formalization/GrothAction"

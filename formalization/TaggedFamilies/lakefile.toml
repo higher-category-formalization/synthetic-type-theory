@@ -1,0 +1,11 @@
+name = "TaggedFamilies"
+defaultTargets = ["TaggedFamilies"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyModel"
+path = "../ReedyModel"
+
+[[lean_lib]]
+name = "TaggedFamilies"

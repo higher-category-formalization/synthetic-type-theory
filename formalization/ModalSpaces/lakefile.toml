@@ -1,0 +1,11 @@
+name = "ModalSpaces"
+defaultTargets = ["ModalSpaces"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "SpaceClassifier"
+path = "../SpaceClassifier"
+
+[[lean_lib]]
+name = "ModalSpaces"

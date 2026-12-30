@@ -1,0 +1,6 @@
+name = "LICSModes"
+defaultTargets = ["LICSModes"]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "LICSModes"

@@ -1,0 +1,12 @@
+name = "DiagramTransport"
+defaultTargets = ["DiagramTransport"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "CoherentYoneda"
+path = "../../formalization/CoherentYoneda"
+
+[[lean_lib]]
+name = "DiagramTransport"
+srcDir = "../../formalization/DiagramTransport"

@@ -1,0 +1,11 @@
+name = "RelativeYoneda"
+defaultTargets = ["RelativeYoneda"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyYoneda"
+path = "../ReedyYoneda"
+
+[[lean_lib]]
+name = "RelativeYoneda"

@@ -1,0 +1,6 @@
+name = "Multimodal"
+defaultTargets = ["Multimodal"]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "Multimodal"

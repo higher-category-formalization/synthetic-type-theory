@@ -1,0 +1,11 @@
+name = "FinLifts"
+defaultTargets = ["FinLifts"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "FinGeometry"
+path = "../FinGeometry"
+
+[[lean_lib]]
+name = "FinLifts"

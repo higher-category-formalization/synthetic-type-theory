@@ -1,0 +1,19 @@
+name = "ReedyYoneda"
+defaultTargets = ["ReedyYoneda"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "YonedaGeometry"
+path = "../YonedaGeometry"
+
+[[require]]
+name = "ArrowColumns"
+path = "../ArrowColumns"
+
+[[require]]
+name = "VerticalSlice"
+path = "../VerticalSlice"
+
+[[lean_lib]]
+name = "ReedyYoneda"

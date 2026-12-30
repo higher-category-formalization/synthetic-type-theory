@@ -1,0 +1,9 @@
+name = "GeometricTransfer"
+defaultTargets = ["Geometric"]
+
+[[require]]
+name = "SimplicialModelPilot"
+path = "../SimplicialModels"
+
+[[lean_lib]]
+name = "Geometric"

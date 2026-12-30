@@ -1,0 +1,100 @@
+--- a/Graph/Full.lean
++++ b/Graph/Full.lean
+@@ -30,0 +31,7 @@
++theorem isolated_named {K : Type v} (tag : K → Token M G) : Isolated (named tag) := by
++  rintro _ ⟨x, rfl, _⟩
++  refine ⟨.one (tag x), fun _ => rfl, ?_⟩
++  rintro _ ⟨y, rfl, _⟩ h
++  have e : tag x = tag y := h PUnit.unit
++  exact ⟨x, rfl, congrArg singletonVal e.symm⟩
++
+@@ -33,0 +41 @@
++  | .domain _ | .depSym .. => exact isolated_named _
+--- a/Graph/Observations.lean
++++ b/Graph/Observations.lean
+@@ -20,0 +21,2 @@
++  X : Nat → Type v
++  Y : (i : Nat) → X i → Type v
+@@ -68,0 +71,2 @@
++  | baseTag (i : Nat) (x : G.X i)
++  | fiberTag (i : Nat) (x : G.X i) (y : G.Y i x)
+--- a/Graph/Relation.lean
++++ b/Graph/Relation.lean
+@@ -22,0 +23,14 @@
++/-- A discrete family may have no inputs or no outputs at a given input.
++Use one tagged atom per external element. This is independent of the
++pointed set used at unit. -/
++def singletonVal (t : Token M G) : Obs M G := fun a => a = t
++
++def named {K : Type v} (tag : K → Token M G) : Relation M G :=
++  fun a b => ∃ x, a = singletonVal (tag x) ∧ b = singletonVal (tag x)
++
++def baseRel (i : Nat) : Relation M G := named (.baseTag i)
++
++def fiberRel (i : Nat) (a : Obs M G) : Relation M G :=
++  named (fun z : {z : Σ x, G.Y i x // a = singletonVal (.baseTag i z.1)} =>
++    .fiberTag i z.val.1 z.val.2)
++
+@@ -25,0 +40,2 @@
++  | .domain i => baseRel i
++  | .depSym i a => fiberRel i (term ρ γ a)
+@@ -38,0 +55,2 @@
++  | .domain _ => True
++  | .depSym i a => baseRel i (term ρ γ a) (term ρ δ a)
+@@ -60,0 +79,11 @@
++theorem named_per {K : Type v} (tag : K → Token M G) : PER (named tag) := by
++  constructor
++  · rintro _ _ ⟨x,h,k⟩
++    exact ⟨x,k,h⟩
++  · rintro _ _ _ ⟨x,h,k⟩ ⟨y,l,s⟩
++    exact ⟨x,h,s.trans (l.symm.trans k)⟩
++
++theorem base_same {i : Nat} (e : baseRel i a b) : a = b :=
++  let ⟨_,h,k⟩ := e
++  h.trans k.symm
++
+@@ -71,0 +101,2 @@
++  | .domain i => exact ⟨named_per _,rfl⟩
++  | .depSym i a => exact ⟨named_per _, congrArg (fiberRel i) (base_same h)⟩
+@@ -146 +177,2 @@
+-  | .unit => trivial
++  | .unit | .domain _ => trivial
++  | .depSym i a => exact (named_per (.baseTag i)).symm h
+@@ -169 +201,2 @@
+-  | .unit => trivial
++  | .unit | .domain _ => trivial
++  | .depSym i a => exact (named_per (.baseTag i)).trans h k
+--- a/Graph/Small.lean
++++ b/Graph/Small.lean
+@@ -111,0 +112,6 @@
++/-- The index can be empty, including for a single dependent fiber. -/
++def named_cover {K : Type v} (tag : K → Token M G) : Cover (named tag) := by
++  refine ⟨ULift.{u} K, fun i => singletonVal (tag i.down), fun i => ⟨i.down,rfl,rfl⟩, ?_⟩
++  rintro _ ⟨x,rfl,_⟩
++  exact ⟨⟨x⟩,x,rfl,rfl⟩
++
+@@ -115,0 +122 @@
++  | .domain _ | .depSym .. => exact named_cover _
+--- a/Graph/Soundness.lean
++++ b/Graph/Soundness.lean
+@@ -30 +30,5 @@
+-  | nil | unitF => trivial
++  | nil | unitF | domainF => trivial
++  | fiberF _ ih => exact (ih w).2
++  | displayEq _ ih =>
++    let q := both w (fun e => ih e)
++    exact ⟨q.1, q.2, congrArg (fiberRel _) (base_same (ih w.ll).2)⟩
+--- a/Graph/Substitution.lean
++++ b/Graph/Substitution.lean
+@@ -30 +30 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -36 +36 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -82 +82 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by
+@@ -88 +88 @@
+-  | .unit | .path .. | .pi .. | .sigma .. | .ext .. => by
++  | .unit | .domain .. | .depSym .. | .path .. | .pi .. | .sigma .. | .ext .. => by

@@ -1,0 +1,11 @@
+name = "CovariantTransfer"
+defaultTargets = ["CovariantTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "FreeSegal"
+path = "../FreeSegal"
+
+[[lean_lib]]
+name = "CovariantTransfer"

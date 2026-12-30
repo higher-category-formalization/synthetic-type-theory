@@ -1,0 +1,11 @@
+name = "ModalCodes"
+defaultTargets = ["ModalCodes"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ModalSpaces"
+path = "../ModalSpaces"
+
+[[lean_lib]]
+name = "ModalCodes"

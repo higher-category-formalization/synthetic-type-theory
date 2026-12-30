@@ -1,0 +1,15 @@
+name = "FlatCriterion"
+defaultTargets = ["FlatCriterion"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "CoreComparison"
+path = "../CoreComparison"
+
+[[require]]
+name = "RezkGeometry"
+path = "../RezkGeometry"
+
+[[lean_lib]]
+name = "FlatCriterion"

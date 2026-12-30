@@ -1,0 +1,9 @@
+name = "OrdinaryPilot"
+defaultTargets = ["Pilot"]
+
+[[require]]
+name = "TypeTheoryFoundation"
+path = "../../formalization/Foundation"
+
+[[lean_lib]]
+name = "Pilot"

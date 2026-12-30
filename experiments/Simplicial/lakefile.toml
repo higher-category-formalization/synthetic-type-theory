@@ -1,0 +1,10 @@
+name = "SimplicialTransfer"
+defaultTargets = ["SimplicialRegression"]
+
+[[require]]
+name = "RSTTDiagrams"
+path = "../../formalization/Diagrams"
+
+[[lean_lib]]
+name = "SimplicialRegression"
+roots = ["Checks"]

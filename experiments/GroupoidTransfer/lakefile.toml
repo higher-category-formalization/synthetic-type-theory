@@ -1,0 +1,16 @@
+name = "GroupoidTransfer"
+defaultTargets = ["GroupoidTransfer"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "RezkTransfer"
+path = "../RezkTransfer"
+
+[[require]]
+name = "RelativeYoneda"
+path = "../../formalization/RelativeYoneda"
+
+[[lean_lib]]
+name = "GroupoidTransfer"
+srcDir = "../../formalization/RezkGeometry"

@@ -1,0 +1,11 @@
+name = "CocartesianExamples"
+defaultTargets = ["CocartesianExamples"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "Cocartesian"
+path = "../../formalization/Cocartesian"
+
+[[lean_lib]]
+name = "CocartesianExamples"

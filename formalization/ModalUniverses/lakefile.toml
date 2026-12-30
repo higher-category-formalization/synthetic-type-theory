@@ -1,0 +1,15 @@
+name = "ModalUniverses"
+defaultTargets = ["ModalUniverses"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ModalSTT"
+path = "../ModalSTT"
+
+[[require]]
+name = "FlatCriterion"
+path = "../FlatCriterion"
+
+[[lean_lib]]
+name = "ModalUniverses"

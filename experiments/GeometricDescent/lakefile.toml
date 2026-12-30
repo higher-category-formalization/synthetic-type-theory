@@ -1,0 +1,20 @@
+name = "GeometricDescent"
+defaultTargets = ["Geometric"]
+
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyModel"
+path = "../../formalization/ReedyModel"
+
+[[require]]
+name = "DerivationSoundness"
+path = "../DerivationSoundness"
+
+[[require]]
+name = "SimplicialModelPilot"
+path = "../SimplicialModels"
+
+[[lean_lib]]
+name = "Geometric"

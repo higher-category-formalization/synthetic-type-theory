@@ -1,0 +1,15 @@
+name = "FinYoneda"
+defaultTargets = ["FinYoneda"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "ReedyYoneda"
+path = "../../formalization/ReedyYoneda"
+
+[[require]]
+name = "ClassifyingDiagramPilot"
+path = "../ClassifyingDiagram"
+
+[[lean_lib]]
+name = "FinYoneda"

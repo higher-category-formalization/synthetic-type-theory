@@ -1,0 +1,15 @@
+name = "CubicalReflection"
+defaultTargets = ["CubicalReflection"]
+fixedToolchain = true
+packagesDir = "../../.lake/groth"
+
+[[require]]
+name = "HornLifts"
+path = "../HornLifts"
+
+[[require]]
+name = "TinyInterval"
+path = "../TinyInterval"
+
+[[lean_lib]]
+name = "CubicalReflection"

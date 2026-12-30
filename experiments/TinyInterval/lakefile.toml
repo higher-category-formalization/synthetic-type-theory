@@ -1,0 +1,11 @@
+name = "TinyIntervalPilot"
+defaultTargets = ["TinyIntervalPilot"]
+fixedToolchain = true
+
+[[require]]
+name = "TinyInterval"
+path = "../../formalization/TinyInterval"
+
+[[lean_lib]]
+name = "TinyIntervalPilot"
+roots = ["TinyIntervalPilot", "ClassifierPilot", "WalkingPilot", "BoundaryPilot", "DiamondPilot", "ReflectionPilot"]

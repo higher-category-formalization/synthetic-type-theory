@@ -1,0 +1,11 @@
+name = "Straightening"
+defaultTargets = ["Straightening"]
+packagesDir = "../../.lake/groth"
+fixedToolchain = true
+
+[[require]]
+name = "OppositeCode"
+path = "../OppositeCode"
+
+[[lean_lib]]
+name = "Straightening"

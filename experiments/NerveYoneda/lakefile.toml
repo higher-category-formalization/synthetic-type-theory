@@ -1,0 +1,9 @@
+name = "NerveYonedaPilot"
+defaultTargets = ["NerveYoneda"]
+
+[[require]]
+name = "GeometricTransfer"
+path = "../Geometric"
+
+[[lean_lib]]
+name = "NerveYoneda"

@@ -1,0 +1,11 @@
+name = "DiagramEndpoint"
+defaultTargets = ["DiagramEndpoint"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "CoherentYoneda"
+path = "../CoherentYoneda"
+
+[[lean_lib]]
+name = "DiagramEndpoint"

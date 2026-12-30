@@ -1,0 +1,19 @@
+name = "SpaceBridge"
+defaultTargets = ["SpaceBridge"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "SpaceClassifier"
+path = "../SpaceClassifier"
+
+[[require]]
+name = "RezkAxes"
+path = "../RezkAxes"
+
+[[require]]
+name = "RepresentableYoneda"
+path = "../RepresentableYoneda"
+
+[[lean_lib]]
+name = "SpaceBridge"

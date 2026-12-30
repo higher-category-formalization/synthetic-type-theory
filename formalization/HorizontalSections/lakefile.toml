@@ -1,0 +1,11 @@
+name = "HorizontalSections"
+defaultTargets = ["HorizontalSections"]
+packagesDir = "../../.lake/packages"
+fixedToolchain = true
+
+[[require]]
+name = "DiagramTransport"
+path = "../DiagramTransport"
+
+[[lean_lib]]
+name = "HorizontalSections"

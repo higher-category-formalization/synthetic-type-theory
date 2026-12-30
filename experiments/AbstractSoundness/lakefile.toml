@@ -1,0 +1,9 @@
+name = "AbstractSoundnessPilot"
+defaultTargets = ["AbstractSoundness"]
+
+[[require]]
+name = "SemanticsPilot"
+path = "../Semantics"
+
+[[lean_lib]]
+name = "AbstractSoundness"
