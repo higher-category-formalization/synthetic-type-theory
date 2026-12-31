@@ -150,3 +150,7 @@ import FlatParameters.NamedDua
 import FlatParameters.Diagram38Separate
 import FlatParameters.SquareTransport
 import FlatParameters.GlueSquareRestrict
+import FlatParameters.Directed38
+import FlatParameters.Glue39Diagram
+import FlatParameters.Triangle39
+import FlatParameters.Corollary38

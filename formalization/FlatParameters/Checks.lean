@@ -4,6 +4,65 @@ import Lean.Util.CollectAxioms
 
 open RSTT.FlatParameters
 
+#print axioms Derivation.Edge38.readTyped
+#print axioms Derivation.Edge38.recover
+#print axioms Derivation.Edge38.invertibleUncurry
+#print axioms Derivation.Edge38.forwardEq
+#print axioms Derivation.Fiber38.typed
+#print axioms Derivation.Fiber38.imageTyped
+#print axioms Derivation.Fiber38.embedding
+#print axioms Derivation.Fiber38.ofImage
+#print axioms Derivation.Fiber38.ofImages
+#print axioms Derivation.Preserved38.Frame.constantReady
+#print axioms Derivation.Preserved38.Ends.eliminateTyped
+#print axioms Derivation.Preserved38.Moving.typed
+#print axioms Derivation.Preserved38.intervalTyped
+#print axioms Derivation.Preserved38.compare
+#print axioms Derivation.Preserved38.Universal.readData
+#print axioms Derivation.Preserved38.Universal.keepsRead
+#print axioms Derivation.Preserved38.images
+#print axioms Derivation.Edge38.detect
+#print axioms Derivation.Edge38.unique
+#print axioms Derivation.Edge38.classified
+#print axioms Derivation.Edge38.embedding
+#print axioms Derivation.Directed38.stableByTransport
+#print axioms Derivation.Directed38.dua
+#print axioms Derivation.Directed38.corollary38
+
+#print axioms Derivation.AdjustedTransport.Path.ready
+#print axioms Derivation.AdjustedTransport.Open.typed
+#print axioms Derivation.AdjustedTransport.Normal.reached
+#print axioms Derivation.AdjustedTransport.Normal.comparison
+#print axioms Derivation.AdjustedTransport.component
+#print axioms Derivation.Triangle39.recovered
+#print axioms Derivation.Triangle39.atZero
+#print axioms Derivation.Triangle39.atOne
+#print axioms Derivation.Triangle39.pullDiagonal
+#print axioms Derivation.Triangle39.shiftTotal
+#print axioms Derivation.TriangleAssembly.normalEq
+#print axioms Derivation.TriangleAssembly.commutation
+#print axioms Derivation.TriangleAssembly.glue₂
+#print axioms Derivation.TriangleAssembly.lemma39
+#print axioms Derivation.TriangleAssembly.fromDiagram
+
+#print axioms Derivation.HomLocality.Grid.typed
+#print axioms Derivation.HomLocality.Diagonal.typed
+#print axioms Derivation.HomLocality.Edge.typed
+#print axioms Derivation.HomLocality.Square.moveTyped
+#print axioms Derivation.HomLocality.ofEnds
+#print axioms Derivation.HomLocality.separateTyped
+#print axioms Derivation.HomLocality.jointTyped
+#print axioms Derivation.HomLocality.jointSmall
+#print axioms Derivation.HomLocality.SmallRelation.checked
+#print axioms Derivation.HomLocality.SmallRelation.embeddingChecked
+#print axioms Derivation.HomLocality.catSmallPaths
+#print axioms Derivation.Directed38.ofStable
+#print axioms Derivation.Directed38.ofLocality
+#print axioms Derivation.Directed38.byDescentOfStable
+#print axioms Derivation.Directed38.stableOfSegal
+#print axioms Derivation.Directed38.ofSegal
+#print axioms Derivation.Directed38.byDescent
+
 #print axioms Derivation.GlueSquares.families
 #print axioms Derivation.GlueSquares.restriction
 #print axioms Derivation.GlueSquares.preserves
@@ -829,6 +888,155 @@ run_cmd do
     let some (.inductInfo i) := env.find? n | throwError "Missing {n}"
     unless i.ctors == ctors do throwError "Review {n} rules"
   logInfo m!"Audited {audited} declarations and {manifest.length} constructor lists."
+
+-- Keep the additional dependency lists small enough for the Lean code generator.
+private def lics38And39Tests : List (Lean.Name × List Lean.Name) := [
+    (``Derivation.Edge38.readTyped, [``Derivation.Edge38.sendTyped,
+      ``Derivation.Edge38.endpoint, ``Categories.decoderCoherent,
+      ``Derivation.SquareTransport.chosenTyped, ``Derivation.Diagram38.recordTyped]),
+    (``Derivation.Edge38.recover, [``Derivation.Diagram38.action,
+      ``Derivation.Edge38.Extract.compute, ``Derivation.Edge38.Extract.raw,
+      ``Derivation.Edge38.Extract.chosen, ``Derivation.Edge38.Extract.toSend,
+      ``Derivation.Edge38.beta, ``powBeta]),
+    (``Derivation.Edge38.invertibleUncurry, [``Derivation.Edge38.Cylinder.inverse,
+      ``Derivation.Edge38.Cylinder.leftAt, ``Derivation.Edge38.Cylinder.rightAt,
+      ``Derivation.Edge38.Cylinder.lineEta, ``Derivation.Edge38.lineBeta,
+      ``QuasiInverse.isEquivTyped, ``Ext.bodyTyped, ``Judges.piEta, ``repackPathTyped]),
+    (``Derivation.Edge38.forwardEq, [``Derivation.Edge38.forwardTyped,
+      ``Derivation.Edge38.uncurryTyped, ``Derivation.Edge38.recover,
+      ``Derivation.Edge38.lineEq, ``Derivation.Edge38.readTyped,
+      ``Derivation.Diagram38.mapTyped, ``Judges.piEta, ``Ext.bodyTyped]),
+    (``Derivation.Fiber38.ofImages, [``Derivation.Fiber38.embedding, ``Derivation.Fiber38.imageTyped,
+      ``Derivation.Fiber38.criterionTyped, ``Derivation.Fiber38.extendTyped, ``Derivation.Fiber38.startTyped,
+      ``Derivation.Fiber38.recoveryChecked, ``Derivation.Fiber38.endpointChecked, ``Derivation.Fiber38.casesTyped,
+      ``Derivation.Fiber38.combineTyped, ``Derivation.Fiber38.typed, ``Derivation.FamilyPaths.objectEmbedding,
+      ``Derivation.Edge38.sendTyped, ``Derivation.HomEndpoints.comparisonTyped,
+      ``Derivation.HomLocality.Transfer.typed, ``Derivation.HomLocality.ofEnds]),
+    (``Derivation.Preserved38.Frame.constantReady, [``Derivation.Preserved38.Frame.introReady,
+      ``Derivation.Preserved38.Frame.proofChecked,
+      ``Derivation.GluingHorn.feTyped]),
+    (``Derivation.Preserved38.Ends.eliminateTyped, [``Derivation.HomLocality.Induct.stepTyped,
+      ``Derivation.Preserved38.Ends.contractChecked,
+      ``Derivation.Preserved38.Ends.checked0,
+      ``Derivation.Preserved38.Ends.checked1]),
+    (``Derivation.Preserved38.Moving.typed, [``Derivation.Preserved38.Moving.baseReady,
+      ``Derivation.Preserved38.Frame.ready,
+      ``Derivation.Preserved38.Ends.eliminateTyped,
+      ``Derivation.Preserved38.Moving.proofChecked]),
+    (``Derivation.Preserved38.intervalTyped, [``Derivation.Preserved38.Moving.typed,
+      ``Derivation.Preserved38.Fiber.checked,
+      ``Derivation.VerticalTransport.stableTyped,
+      ``Derivation.GlueLift.decodeTyped]),
+    (``Derivation.Preserved38.compare, [``Derivation.Preserved38.intervalTyped,
+      ``Derivation.Preserved38.applyAction,
+      ``Realization.inferTyped,
+      ``Triangle.universalTyped,
+      ``Categories.decoderRezk,
+      ``Categories.decoderCoherent]),
+    (``Derivation.Preserved38.Universal.readData, [``Derivation.Preserved38.Universal.move,
+      ``Derivation.Edge38.pointwise,
+      ``Derivation.Diagram38.dataOf,
+      ``Derivation.Diagram38.mapTyped,
+      ``Derivation.Edge38.uncurryTyped]),
+    (``Derivation.Preserved38.Universal.keepsRead, [``Derivation.Preserved38.Universal.readData,
+      ``Derivation.IteratedGlue.reindex,
+      ``Derivation.IteratedGlue.preservesCongr,
+      ``Derivation.Preserved38.Universal.lineConv,
+      ``Derivation.Preserved38.Universal.sourceConv,
+      ``Derivation.Preserved38.Universal.targetConv,
+      ``Derivation.Fiber38.actionBeta]),
+    (``Derivation.Preserved38.images, [``Derivation.Preserved38.Universal.keepsRead,
+      ``Derivation.Fiber38.actionTyped,
+      ``Derivation.Preserved38.compare,
+      ``Derivation.Fiber38.mapChecked]),
+    (``Derivation.Edge38.detect, [``Derivation.Edge38.Pairs.hChecked, ``Derivation.Edge38.Pairs.lChecked,
+      ``Derivation.Edge38.Pairs.rChecked, ``Transpose.atParametersTyped, ``FlatEquiv.mapTyped,
+      ``Test.applyProp, ``Judges.out, ``Conv.extract]),
+    (``Derivation.Edge38.classified, [``Derivation.Edge38.firstTriangle, ``Derivation.Edge38.secondTriangle,
+      ``Derivation.Edge38.invertibleUncurry, ``Derivation.Edge38.compareAt,
+      ``Derivation.Edge38.unique, ``Derivation.MarkedNames.uniqueTyped,
+      ``Derivation.Diagram38.Fibers.boxed, ``Test.flatProp]),
+    (``Derivation.Edge38.embedding, [``Derivation.ArrowIdentity.cylinder,
+      ``Derivation.Edge38.classified, ``Derivation.Edge38.detect, ``Derivation.Edge38.baseTyped]),
+    (``Derivation.Directed38.stableByTransport, [``Derivation.Edge38.embedding,
+      ``Derivation.Fiber38.ofImages, ``Derivation.Preserved38.images, ``Derivation.HomLocality.ofEnds]),
+    (``Derivation.Directed38.corollary38, [``Derivation.Directed38.stableByTransport,
+      ``Derivation.Directed38.dua, ``Derivation.Directed38.ofStable, ``Derivation.NamedArrows.boxed,
+      ``Probes.Descent.locality]),
+    (``Derivation.AdjustedTransport.Path.ready, [``Derivation.AdjustedTransport.Motion.checked,
+      ``Derivation.AdjustedTransport.Pair.checked, ``Derivation.AdjustedTransport.Path.checked]),
+    (``Derivation.AdjustedTransport.Open.typed, [``Derivation.AdjustedTransport.Path.ready,
+      ``Derivation.AdjustedTransport.Open.low, ``Derivation.AdjustedTransport.Open.high,
+      ``Derivation.AdjustedTransport.Open.Input.sorted, ``Derivation.Triangle39.shapeSet]),
+    (``Derivation.AdjustedTransport.Normal.reached, [``Derivation.AdjustedTransport.Open.typed,
+      ``Derivation.AdjustedTransport.Normal.actionTyped,
+      ``Derivation.AdjustedTransport.Normal.comparisonOnSquare,
+      ``Derivation.SquareTransport.fromFour, ``Derivation.Triangle39.overDiagonal,
+      ``Derivation.Triangle39.topWitnessTyped, ``Derivation.Triangle39.wedgeTyped]),
+    (``Derivation.AdjustedTransport.Normal.comparison, [``Derivation.AdjustedTransport.Normal.sourceNormal,
+      ``Derivation.AdjustedTransport.Normal.left, ``Derivation.AdjustedTransport.Normal.right,
+      ``Derivation.AdjustedTransport.Projection.raw, ``Derivation.IteratedGlue.bridgeBeta,
+      ``Derivation.Triangle39.shiftBeta, ``Derivation.AdjustedTransport.Normal.morph]),
+    (``Derivation.AdjustedTransport.component, [``Derivation.AdjustedTransport.Normal.reached,
+      ``Derivation.AdjustedTransport.Normal.comparison, ``Derivation.AdjustedTransport.Normal.applyTo,
+      ``Derivation.AdjustedTransport.Normal.valid, ``Derivation.TriangleAssembly.conditionAtTyped,
+      ``Judges.replace]),
+    (``Derivation.Triangle39.recovered, [``Derivation.Triangle39.recoveredAt,
+      ``Derivation.Triangle39.returnedAt, ``Ext.bodyTyped]),
+    (``Derivation.TriangleAssembly.commutation, [``Derivation.AdjustedTransport.component,
+      ``Derivation.TriangleAssembly.byPoint, ``Derivation.SquareTransport.fromFour]),
+    (``Derivation.TriangleAssembly.glue₂, [``Derivation.TriangleAssembly.commutation,
+      ``Derivation.TriangleAssembly.reduction, ``Derivation.TriangleAssembly.normalFour,
+      ``Derivation.Triangle39.recovered, ``Derivation.Triangle39.shiftTotal,
+      ``Derivation.GlueSquares.restriction, ``Derivation.GlueSquares.preserves,
+      ``Derivation.LineInduction.lemma34, ``Derivation.FamilyPaths.paths]),
+    (``Derivation.TriangleAssembly.lemma39, [``Derivation.TriangleAssembly.glue₂,
+      ``Probes.Descent.locality, ``Derivation.Glue36.Applied.choicesTyped]),
+    (``Derivation.TriangleAssembly.fromDiagram, [``Derivation.TriangleAssembly.lemma39,
+      ``Categories.decoder, ``Derivation.SmallNames.sendTyped]),
+    (``Derivation.HomLocality.Grid.typed, [``Derivation.HomLocality.Grid.decoderReady,
+      ``Derivation.HomLocality.Grid.giveTyped,
+      ``Derivation.HomLocality.Grid.simpleChecked,
+      ``Derivation.Relative.lineTyped]),
+    (``Derivation.HomLocality.Diagonal.typed, [``Derivation.HomLocality.Grid.typed,
+      ``Derivation.HomLocality.Induct.restrictTyped,
+      ``Derivation.HomLocality.Diagonal.readTyped]),
+    (``Derivation.HomLocality.Edge.typed, [``Derivation.HomLocality.Induct.stepTyped,
+      ``Derivation.HomLocality.Difference.deduceTyped,
+      ``Derivation.HomLocality.Edge.baseBeta,
+      ``Derivation.HomLocality.Edge.beta]),
+    (``Derivation.HomLocality.Square.moveTyped, [``Derivation.HomLocality.Diagonal.typed,
+      ``Derivation.HomLocality.Difference.sameChecked,
+      ``Derivation.HomLocality.Edge.typed,
+      ``Derivation.HomLocality.Edge.repackChecked,
+      ``Derivation.HomLocality.Square.compareChecked1Lower,
+      ``Derivation.HomLocality.Square.compareChecked1Upper,
+      ``Derivation.HomLocality.Square.crossTyped,
+      ``Derivation.HomLocality.Square.pathChecked0,
+      ``Derivation.HomLocality.Square.pathChecked1]),
+    (``Derivation.HomLocality.ofEnds, [``Derivation.HomLocality.Nullity.checked0,
+      ``Derivation.HomLocality.Nullity.checked1,
+      ``Derivation.GlobalChoice.enlargeTyped,
+      ``Derivation.qinv,
+      ``Derivation.Relative.Lattice.meetHTyped]),
+    (``Derivation.HomLocality.separateTyped, [``Derivation.HomLocality.Square.moveTyped,
+      ``Derivation.HomLocality.Square.endsTyped,
+      ``Derivation.HomLocality.ofEnds]),
+    (``Derivation.HomLocality.jointTyped, [``Derivation.HomLocality.Square.endsTyped,
+      ``Derivation.HomEndpoints.comparisonTyped,
+      ``Derivation.HomLocality.Transfer.typed,
+      ``Derivation.Factor.Start.injBodyTyped,
+      ``Derivation.HomLocality.ofEnds]),
+    (``Derivation.HomLocality.jointSmall, [``Derivation.HomLocality.Grid.trivialChecked,
+      ``Derivation.HomLocality.jointTyped]),
+    (``Derivation.HomLocality.catSmallPaths, [``Derivation.HomLocality.SmallRelation.checked,
+      ``Derivation.HomLocality.SmallRelation.embeddingChecked, ``Derivation.Disjunction.undo,
+      ``Derivation.FamilyPaths.objectEmbedding, ``Realization.labelsTyped, ``Canonical.mapTyped,
+      ``Judges.ua]),
+    (``Derivation.Directed38.byDescent, [``Derivation.Directed38.stableOfSegal,
+      ``Derivation.HomLocality.catSmallPaths, ``Derivation.HomLocality.jointTyped,
+      ``Derivation.Directed38.ofStable, ``Derivation.NamedArrows.byDescent,
+      ``Derivation.TotalContraction.extract, ``Equiv.symmTyped, ``Equiv.composeTyped])]
 
 open Lean in
 run_meta do
@@ -2318,7 +2526,7 @@ run_meta do
     (``betaMate, [``rightTriangle, ``rightLaw, ``contracts]),
     (``transposeTyped, [``transposeAtTyped, ``relativeTyped, ``mapsTyped, ``unitTyped, ``mateTyped, ``Judges.tiny]),
     (``transpose_inst, [``transpose_sub, ``maps_sub, ``mate_sub])]
-  for (n, expected) in tests do
+  for (n, expected) in lics38And39Tests ++ tests do
     let mut seen : NameSet := {}
     let mut todo := [n]
     while let k :: rest := todo do
@@ -2336,6 +2544,16 @@ run_meta do
       todo := v.getUsedConstants.toList ++ todo
     for d in expected do
       unless seen.contains d do throwError "Proof of {n} no longer uses {d}"
+    if n == ``Derivation.Preserved38.images then
+      for d in [``Derivation.HomLocality.jointTyped, ``Derivation.HomLocality.separateTyped,
+          ``Derivation.Fiber38.ofImages, ``Derivation.NamedArrows.byDescent,
+          ``Derivation.TotalContraction.Detects, ``Detection.SeparatesAt] do
+        if seen.contains d then throwError "Unexpected dependency {d} used by {n}"
+    if n == ``Derivation.Directed38.corollary38 then
+      for d in [``Derivation.HomLocality.jointTyped, ``Derivation.HomLocality.separateTyped,
+          ``Derivation.Directed38.stableOfSegal, ``Derivation.Directed38.byDescent,
+          ``Derivation.TriangleAssembly.lemma39, ``Derivation.AdjustedTransport.component] do
+        if seen.contains d then throwError "Unexpected dependency {d} used by {n}"
     if [``Transpose.comparisonTyped, ``Transpose.sectionsTyped, ``FlatEquiv.mapTyped].contains n &&
         (seen.contains ``Judges.ua || seen.contains ``Judges.piEta) then
       throwError "Transposition used univalence or function eta"

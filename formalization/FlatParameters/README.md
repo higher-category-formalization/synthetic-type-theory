@@ -1406,3 +1406,64 @@ pulls it back along a given map and transports the source along a
 specified path. Preservation and total invertibility are retained
 through all three steps. This is a reduction of Lemma 39 to the
 geometric square and the two endpoint comparisons.
+
+## Hom types and directed univalence
+
+`HomLocality.jointTyped` and `HomLocality.separateTyped` derive
+interval locality of the two fixed-endpoint hom types in U₀ and U₁.
+The proof extends paths on both horns of a square in a Segal type,
+keeping the endpoint witnesses, and compares q(0) with q(i) along
+j ↦ q(j ∧ i). In U₁, small retract presentations of path types let
+the horn argument use small disjunction elimination. In U₀,
+`HomLocality.jointSmall` supplies these codes by identity. The
+[client](../../experiments/HomLocality/Examples.lean) checks the
+joint fiber used by the diagram classification.
+
+`HomLocality.catSmallPaths` supplies the U₀ retractions of all identity
+types of `TT.cat`. The code at (x,y) is an equivalence of decoded types.
+Ordinary univalence and the propositional decoder fibers give a
+comparison to identity. Correct its value on the diagonal by the inverse
+loop before applying path induction. This gives the required retraction
+without assuming Segal locality or any resizing rule.
+
+`Directed38.ofStable` implements A5 on this fiber. `Directed38.byDescent`
+specializes it to a Segal witness for `TT.cat`, retaining the boxed
+function type and the hypotheses of `NamedArrows.byDescent`. This route
+is conditional on Lemma 41.
+
+## LICS Lemma 39
+
+[TriangleAssembly.lemma39](FlatParameters/Glue39.lean) produces the
+map from a flat cocartesian family to the restriction of its iterated
+gluing, the preservation proof, an invertibility witness on total
+spaces and a path of families. Its hypotheses are A4, the A5 and A6
+rules at level 1 and the reflection units and tests used for unary
+locality. `glue₂` also accepts that locality directly. The
+[client](../../experiments/TriangleAssembly/Examples.lean) spells out
+the target, checks the proof dependencies and distinguishes the raw
+result from `fromDiagram`, which uses the classified family on Cat.
+
+## Direct proof of LICS Corollary 38
+
+[Directed38.corollary38](FlatParameters/Corollary38.lean) derives
+Hom(A,B) ≃ ♭(A → B) for flat names, under A4, the A5 and A6 rules at
+level 1, and the reflection inputs used for unary locality.
+[Edge38.embedding](FlatParameters/Edge38Mono.lean) uses the cylinder
+comparison over the universal pair of lifts. It reflects equality
+of the records consisting of two endpoint types and a function.
+[Fiber38](../../experiments/Fiber38/) carries the embedding to the
+homotopy fiber with both endpoint identifications.
+
+`Preserved38.images` proves that the actual function images of a
+line of arrows agree at the two ends. It uses the marked map on
+the universal family of edges from the forward cylinder comparison.
+Reindexing to the line and applying mixed homotopy induction retains
+both endpoint transports in `Fiber38.imageAt`. The Segal and Rezk
+tests used in this step are on decoded fibers. The
+[examples](../../experiments/Preserved38/Examples.lean) also show
+where the embedding of the record map is needed to reflect equality.
+
+The [direct audit](../../experiments/Edge38/Examples.lean) excludes
+the Segal route on Cat, the triangle construction and external
+classification results. The earlier conditional route remains usable
+for a general Segal type with small path codes.
